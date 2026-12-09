@@ -1,0 +1,1579 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Tiro na Base — Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#151c33;--line:#2a3558;--txt:#e8ecff;--mut:#9aa6d1;--ok:#4cff8a;--ta:#3aa0ff;--tb:#ff5a5a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.screen{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:auto}
+h1{margin:0 0 4px;font-size:22px}
+h2{margin:0 0 10px;font-size:18px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+input[readonly]{opacity:.85;border-style:dashed;cursor:not-allowed}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e1429;color:var(--txt);font-size:16px}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;padding:13px;border:0;border-radius:10px;background:#2f6bff;color:#fff;font-weight:700;font-size:16px;margin-top:10px}
+.btn.alt{background:#26325a}
+.btn.sel{background:#1fae5b}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.msg{min-height:20px;font-size:13px;color:#ffd27a;margin:10px 0 0}
+.pl{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:#0e1429;margin:6px 0;font-size:15px}
+.pl.me{outline:1px solid #4cff8a}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.tag{margin-left:auto;font-size:11px;color:var(--mut)}
+details{margin-top:12px;color:var(--mut);font-size:13px}
+summary{cursor:pointer}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#0b1020}
+#cmdBox{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(520px,92vw);z-index:60}
+#cmdIn{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(11,16,32,.95);color:var(--txt);font:15px ui-monospace,Menlo,monospace}
+#cmdMsg{position:fixed;left:50%;top:calc(96px + env(safe-area-inset-top,0px));transform:translateX(-50%);max-width:92vw;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(21,28,51,.95);color:var(--txt);font-size:14px;z-index:60;text-align:center}
+#cmdMsg.bad{border-color:var(--tb)}#cmdMsg.good{border-color:var(--ok)}
+.vb{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:5px;border-radius:50%;background:linear-gradient(135deg,#a3173f,#5e0c24);border:1px solid #d9a441;color:#fff;font:700 10px/1 sans-serif;vertical-align:middle;box-shadow:0 0 6px rgba(163,23,63,.7)}
+#ownPanel{margin-top:14px;padding:12px;border-radius:12px;border:1px solid #d9a441;background:linear-gradient(160deg,rgba(122,18,48,.35),rgba(21,28,51,.9))}
+#ownPanel h3{margin:0 0 8px;font-size:15px}#ownPanel .orow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+#ownPanel select,#ownPanel button{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#0b1020;color:var(--txt);font-size:13px}
+#ownPanel button{cursor:pointer}#ownPanel button:active{background:#5e0c24}
+#btnCmd{position:fixed;left:8px;top:calc(52px + env(safe-area-inset-top,0px));width:40px;height:36px;border-radius:10px;border:1px solid var(--line);background:rgba(21,28,51,.85);color:var(--txt);font:700 17px ui-monospace,monospace;z-index:55}
+.hudbtn{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(21,28,51,.85);color:var(--txt);font-size:13px}
+#btnQuit{right:8px}
+#btnBoard{right:78px}
+#endBox{position:fixed;inset:0;background:rgba(5,8,18,.82);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#endBox .card{max-width:480px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line)}
+td:nth-child(n+3),th:nth-child(n+3){text-align:right}
+.stab{padding:10px 8px;border-radius:10px;border:1px solid var(--line);background:#0e1429;color:var(--txt);font-size:13px}
+.stab[aria-pressed="true"]{background:#1fae5b;border-color:#1fae5b;font-weight:700}
+.grid{display:grid;gap:6px}
+.note{color:var(--mut);font-size:12px;margin:6px 0 0}
+.pick{font-size:12px;color:var(--mut);margin:14px 0 6px}
+#ovOpt{position:fixed;inset:0;z-index:5;background:rgba(5,8,18,.82);display:flex;padding:16px;overflow:auto}
+#btnOpt{right:158px}
+#endBox{z-index:4}
+#btnFire{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(52px + env(safe-area-inset-bottom,0px));width:84px;height:84px;border-radius:50%;border:2px solid #f3d27a;background:rgba(143,29,58,.6);color:#fff;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none}
+#btnFire.on{filter:brightness(1.35);transform:scale(.95)}
+#rotHint{position:fixed;top:96px;left:12px;padding:6px 10px;border-radius:8px;background:rgba(21,28,51,.9);color:#f3d27a;font-size:12px;pointer-events:none;display:none}
+@media (orientation:portrait){body.playing.coarse #rotHint{display:block}}
+body{overscroll-behavior:none;-webkit-touch-callout:none}
+.gp-f{outline:3px solid #f3d27a;outline-offset:2px}
+/* barra de armas e botões de toque (mesmo estilo do jogo original) */
+.wbar{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:max(8px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:4px;max-width:calc(50% - 70px);min-width:216px;z-index:2}
+.wbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:48px;min-height:42px;padding:3px 2px;font-family:'Chakra Petch','Trebuchet MS',system-ui,sans-serif;color:#e8eefb;background:rgba(18,28,48,.88);border:1px solid #233250;border-radius:5px;cursor:pointer;touch-action:manipulation}
+.wbtn:hover:not(.locked){border-color:#8c9bb8}
+.wbtn.on{border-color:#74d6ff;background:rgba(53,104,128,.55)}
+.wbtn.locked{opacity:.6}
+.wk{font:400 9px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;color:#8c9bb8}
+.wbtn.on .wk{color:#74d6ff}
+.wn{font:700 10px/1.1 'Chakra Petch','Trebuchet MS',system-ui,sans-serif;letter-spacing:.02em}
+.wc{min-height:11px;font:600 10px/1.1 'JetBrains Mono',ui-monospace,Menlo,monospace;color:#ffc857}
+.tbtn{position:fixed;bottom:calc(66px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:2px solid #f3d27a;background:rgba(18,28,48,.7);color:#fff;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0}
+.tbtn b{font-size:20px}
+.tbtn small{font:600 9px/1.1 'JetBrains Mono',ui-monospace,Menlo,monospace;color:#ffc857;margin-top:2px}
+#btnRl{right:calc(max(16px,env(safe-area-inset-right,0px)) + 96px)}
+#btnWpn{right:calc(max(16px,env(safe-area-inset-right,0px)) + 164px)}
+@media (max-width:640px){.wbar{max-width:calc(50% - 40px)}}
+</style>
+</head>
+<body>
+
+<!-- MENU -->
+<div class="screen" id="scMenu">
+  <div class="card">
+    <h1>Tiro na Base — Online</h1>
+    <p class="sub">Até 20 jogadores · todos contra todos ou times</p>
+    <label for="inName">Seu nome (até 16 letras)</label>
+    <input id="inName" maxlength="16" autocomplete="off" placeholder="Jogador">
+    <p class="msg" id="acctNote" role="status"></p>
+    <button class="btn" id="btnQuick" type="button">Partida rápida</button>
+    <button class="btn sel" id="btnFind" type="button">Achar partida</button>
+    <div class="row">
+      <button class="btn alt" id="btnCreate" type="button">Criar sala</button>
+      <button class="btn alt" id="btnJoin" type="button">Entrar na sala</button>
+    </div>
+    <label for="inRoom">Código da sala (para entrar)</label>
+    <input id="inRoom" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="Ex.: K7QP">
+    <label for="camSel">Câmera (zoom)</label>
+    <select id="camSel"></select>
+    <button class="btn alt" id="btnSet" type="button">Configurações</button>
+    <button class="btn alt" id="btnShop" type="button">Loja e modos (menu principal)</button>
+    <p class="msg" id="menuMsg" role="status"></p>
+    <details>
+      <summary>Servidor</summary>
+      <label for="inShopUrl">Endereço do jogo principal (loja)</label>
+      <input id="inShopUrl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="index.html">
+      <label for="inServer">Endereço do servidor (wss://...)</label>
+      <input id="inServer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="wss://tiro-na-base-online.seunome.workers.dev">
+    </details>
+  </div>
+</div>
+
+<!-- ACHAR PARTIDA -->
+<div class="screen" id="scFind" hidden>
+  <div class="card">
+    <h2>Achar partida</h2>
+    <p class="sub">Salas que já estão criadas. Toque em Entrar para jogar.</p>
+    <div id="fdList"></div>
+    <button class="btn alt" id="btnFdRefresh" type="button">Atualizar</button>
+    <button class="btn alt" id="btnFdBack" type="button">Voltar</button>
+    <p class="msg" id="fdMsg" role="status"></p>
+  </div>
+</div>
+
+<!-- SALA -->
+<div class="screen" id="scLobby" hidden>
+  <div class="card">
+    <h2>Sala <span id="lbCode"></span></h2>
+    <p class="sub" id="lbInfo">Compartilhe o código com seus amigos.</p>
+    <div id="lbList"></div>
+    <div id="ownPanel" hidden>
+      <h3>Painel do dono <span class="vb">&#10003;</span></h3>
+      <div class="orow"><label for="opT" style="margin:0">Jogador</label><select id="opT"></select></div>
+      <div class="orow"><button type="button" data-oc="armas">Todas as armas</button><select id="opW"></select><button type="button" data-oc="arma">Dar arma</button></div>
+      <div class="orow"><label for="opL" style="margin:0">Nível</label><select id="opL"></select><button type="button" data-oc="nivel">Aplicar</button></div>
+      <div class="orow"><label for="opS" style="margin:0">Velocidade</label><select id="opS"></select><button type="button" data-oc="velocidade">Aplicar</button></div>
+      <div class="orow"><button type="button" id="opShop">Configurar a loja (painel do dono da loja)</button></div>
+      <div class="orow"><button type="button" id="opCodes">Gerar e Distribuir Códigos</button></div>
+    </div>
+    <label>Modo de jogo</label>
+    <div class="row">
+      <button class="btn alt" id="mFfa" type="button">Todos contra todos</button>
+      <button class="btn alt" id="mTeam" type="button">Times</button>
+    </div>
+    <p class="sub" id="lbModeInfo" style="margin-top:8px"></p>
+    <label for="camSel2">Câmera (zoom)</label>
+    <select id="camSel2"></select>
+    <button class="btn sel" id="btnStart" type="button">Iniciar partida</button>
+    <button class="btn alt" id="btnSet2" type="button">Configurações</button>
+    <button class="btn alt" id="btnLeave" type="button">Sair da sala</button>
+    <p class="msg" id="lbMsg" role="status"></p>
+  </div>
+</div>
+
+<!-- JOGO -->
+<canvas id="cv" hidden></canvas>
+<button class="hudbtn" id="btnBoard" type="button" hidden>Placar</button>
+<button class="hudbtn" id="btnQuit" type="button" hidden>Sair</button>
+
+<button class="hudbtn" id="btnOpt" type="button" hidden>Opções</button>
+<button id="btnFire" type="button" aria-label="Atirar" hidden>FOGO</button>
+<div class="wbar" id="wbar" role="toolbar" aria-label="Armas" hidden></div>
+<button id="btnRl" class="tbtn" type="button" aria-label="Recarregar" hidden><b>&#8635;</b><small id="tbAmmo">RECARGA</small></button>
+<button id="btnWpn" class="tbtn" type="button" aria-label="Trocar de arma" hidden><b>&#8644;</b><small id="tbWpn">ARMA</small></button>
+<div id="cmdBox" hidden><input id="cmdIn" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="/armas   /arma smg   /nivel 9   /velocidade 2"></div>
+<div id="cmdMsg" hidden></div>
+<button id="btnCmd" type="button" aria-label="Comandos" hidden>/</button>
+<div id="rotHint">Gire o celular para jogar na horizontal</div>
+
+<!-- CONFIGURAÇÕES / OPÇÕES -->
+<div id="ovOpt" hidden>
+  <div class="card">
+    <h2 id="optTitle">Configurações</h2>
+    <p class="note" id="optWarn" hidden>A partida online continua rodando enquanto este menu está aberto.</p>
+    <div id="optMain">
+      <p class="pick">Modo de configuração</p><div class="grid" id="cfgModes" style="grid-template-columns:1fr 1fr"></div>
+      <p class="note" id="cfgNote"></p>
+      <p class="pick">Som</p><button class="stab" id="btnSound" type="button" style="width:100%"></button>
+      <p class="pick">Formato da tela</p><div class="grid" id="fmtGrid" style="grid-template-columns:1fr 1fr"></div>
+      <label for="camSel3">Câmera (zoom)</label><select id="camSel3"></select>
+      <label for="fpsSel">Limite de FPS</label><select id="fpsSel"></select>
+      <p class="pick">Botões do controle</p><div id="gpCfg"></div>
+      <button class="btn" id="optClose" type="button">Voltar</button>
+      <button class="btn alt" id="optQuit" type="button" hidden>Sair da partida</button>
+      <button class="btn alt" id="optShop" type="button">Sair para a Loja (menu principal)</button>
+    </div>
+    <div id="optConfirm" hidden>
+      <p class="msg" id="confTxt">Tem certeza que quer sair desta partida?</p>
+      <div class="row"><button class="btn" id="quitYes" type="button" style="background:#c43c4c">Sim, sair</button><button class="btn alt" id="quitNo" type="button">Voltar</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- FIM DA PARTIDA -->
+<div id="endBox" hidden>
+  <div class="card">
+    <h2 id="endTitle"></h2>
+    <div id="endTable"></div>
+    <button class="btn" id="btnBack" type="button">Voltar à sala</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  /* >>> Depois de publicar o servidor na Cloudflare, cole o endereço aqui (começa com wss://) <<< */
+  var DEFAULT_SERVER = 'wss://tiro-na-base-online.tiro-na-base.workers.dev';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var LS = { name: 'tnbo-name', server: 'tnbo-server', cam: 'tnbo-cam' };
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  var CAMS = [60, 70, 80, 90, 100, 105, 110, 125, 150];
+  var camPct = +lsGet(LS.cam) || 100; if (CAMS.indexOf(camPct) < 0) camPct = 100;
+
+  var S = {
+    ws: null, id: 0, host: 0, mode: 'ffa', phase: 'menu', screen: 'menu', roster: [], room: '',
+    W: 4800, H: 3300, R: 13, speed: 240, bspeed: 750, walls: [], bases: [], orbs: [], crates: [], zone: null, hz: null, seenB: {},
+    looks: {}, snaps: [], srv: null, tl: 0, sc: [0, 0], feed: [], ping: 0,
+    me: { x: 1600, y: 1100, a: 0, alive: false, hp: 100, k: 0, d: 0, inv: 0, resp: 0, init: false, wpn: 0, carry: 0, pts: 0, ammo: -1, rp: 0, wsel: null },
+    fullFlag: false, quick: 0, leaving: false, ended: null, showBoard: false, touch: false
+  };
+
+  /* ---------- telas ---------- */
+  function show(name) {
+    S.screen = name;
+    $('scMenu').hidden = name !== 'menu';
+    $('scLobby').hidden = name !== 'lobby';
+    $('scFind').hidden = name !== 'find';
+    if (name !== 'find' && typeof findStop === 'function') findStop();
+    $('cv').hidden = name !== 'game';
+    $('btnBoard').hidden = name !== 'game';
+    $('btnQuit').hidden = name !== 'game';
+    $('btnOpt').hidden = name !== 'game';
+    if (name !== 'game') $('endBox').hidden = true;
+    $('ovOpt').hidden = true;
+    document.body.classList.toggle('playing', name === 'game');
+    $('btnFire').hidden = !(name === 'game' && coarse);
+    $('wbar').hidden = name !== 'game';
+    $('btnRl').hidden = $('btnWpn').hidden = !(name === 'game' && coarse);
+    touchFire = false; keys = {}; mouse.down = false; fx = [];
+    if (name === 'game') resize();
+    closeCmd(); updCmdBtn();
+  }
+  function menuMsg(t) { $('menuMsg').textContent = t || ''; }
+
+  /* ---------- câmera (zoom) ---------- */
+  function renderCam(sel) {
+    sel.innerHTML = CAMS.map(function (v) { return '<option value="' + v + '"' + (v === camPct ? ' selected' : '') + '>' + v + '%' + (v === 100 ? ' (normal)' : '') + '</option>'; }).join('');
+  }
+  function bindCam(sel) {
+    renderCam(sel);
+    sel.addEventListener('change', function () { camPct = +sel.value; lsSet(LS.cam, String(camPct)); cfgToManual(); renderCam($('camSel')); renderCam($('camSel2')); renderCam($('camSel3')); });
+  }
+
+  /* ---------- servidor ---------- */
+  function getServer() {
+    var v = String($('inServer').value || '').trim();
+    if (!v || /COLE_AQUI/.test(v)) return '';
+    if (/^http/i.test(v)) v = v.replace(/^http/i, 'ws');
+    if (!/^wss?:\/\//i.test(v)) v = 'wss://' + v;
+    return v.replace(/\/+$/, '');
+  }
+  function myName() { if (ACCT) return ACCT.name; return String($('inName').value || '').replace(/[^\p{L}\p{N}_\- ]/gu, '').trim().slice(0, 16) || 'Jogador'; }
+
+  function connect(code) {
+    var server = getServer();
+    if (!server) { menuMsg('Abra "Servidor" e cole o endereço (wss://...) do seu servidor.'); return; }
+    lsSet(LS.name, myName()); lsSet(LS.server, server);
+    S.room = code; S.leaving = false; S.fullFlag = false; S.ended = null;
+    menuMsg('Conectando…');
+    var ws;
+    try { ws = new WebSocket(server + '/ws?room=' + encodeURIComponent(code) + '&name=' + encodeURIComponent(myName())); }
+    catch (e) { menuMsg('Endereço do servidor inválido.'); return; }
+    S.ws = ws;
+    var opened = false;
+    ws.onopen = function () { opened = true; };
+    ws.onmessage = function (e) { if (S.ws === ws) onMsg(e.data); };
+    ws.onclose = function () {
+      if (S.ws !== ws) return;
+      S.ws = null;
+      if (S.fullFlag) {
+        if (S.quick > 0 && S.quick < 12) { S.quick++; connect('RAPIDA' + S.quick); return; }
+        show('menu'); menuMsg('A sala está cheia. Tente outra.'); return;
+      }
+      if (S.leaving) return;
+      show('menu');
+      menuMsg(opened ? 'A conexão com o servidor foi perdida.' : 'Não consegui conectar ao servidor. Confira o endereço e a internet.');
+    };
+  }
+  function send(o) { if (S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify(o)); }
+  function leave() {
+    S.leaving = true; S.quick = 0;
+    if (S.ws) { try { S.ws.close(); } catch (e) {} S.ws = null; }
+    S.phase = 'menu'; S.ended = null; show('menu'); menuMsg('');
+  }
+  function randomCode() {
+    var al = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
+    for (var i = 0; i < 4; i++) s += al.charAt(Math.floor(Math.random() * al.length));
+    return s;
+  }
+
+  /* ---------- mensagens do servidor ---------- */
+  function nameOf(id) { for (var i = 0; i < S.roster.length; i++) if (S.roster[i].id === id) return S.roster[i].name; return '?'; }
+  function teamOf(id) { for (var i = 0; i < S.roster.length; i++) if (S.roster[i].id === id) return S.roster[i].team; return 0; }
+
+  function onMsg(data) {
+    var m; try { m = JSON.parse(data); } catch (e) { return; }
+    if (m.t === 'hello') {
+      S.id = m.id; S.W = m.w; S.H = m.h; S.R = m.r; S.speed = m.speed; S.bspeed = m.bspeed; S.walls = m.walls;
+      GIFT = {}; LVOV = 0; SPDMUL = 1; VERIF = false;
+      S.srvProf = !!m.prof; loadAccount(); sendProfile(); sendAuth(); sendSbToken(); wKey = '';
+      S.snaps = []; S.me.init = false; S.me.alive = false; S.feed = []; S.walls = m.walls || [];
+      $('lbCode').textContent = S.room.indexOf('RAPIDA') === 0 ? '(partida rápida)' : S.room;
+      show('lobby'); menuMsg('');
+      $('lbMsg').textContent = S.srvProf ? '' : 'Servidor desatualizado: publique o servidor/worker.js novo (npx wrangler deploy) para valer armas compradas, mochila, skins, vida e Achar partida.';
+    } else if (m.t === 'roster') {
+      S.roster = m.players; S.host = m.host; S.mode = m.mode; S.phase = m.phase; S.min = m.min || 4;
+      renderLobby();
+      if (m.phase === 'lobby' && S.screen === 'game' && !S.ended) show('lobby');
+    } else if (m.t === 'start') {
+      S.mode = m.mode; S.tl = m.tl; S.ended = null; S.snaps = []; S.feed = []; S.me.init = false; S.showBoard = false;
+      if (m.w) S.W = m.w; if (m.h) S.H = m.h;
+      S.bases = (m.bases || []).map(function (b, i) { return { x: b[0], y: b[1], R: b[2], owner: b[3], i: i, pulse: 0, sc: b[4] || null, fio: !!b[5] }; });
+      S.orbs = []; S.crates = []; S.zone = null; S.hz = null; S.seenB = {}; S.looks = m.looks || {};
+      /* servidor antigo não manda o visual: mostra pelo menos o seu (mochila, skins, acessório) */
+      if (!S.srvProf && PROF) S.looks[S.id] = { hp: 100, cap: 25, bag: PROF.bag, body: PROF.body, fio: PROF.fio ? 1 : 0, sa: PROF.sa, acc: PROF.acc, ic: PROF.ic };
+      var me0 = S.me; me0.pts = 0; me0.carry = 0; me0.wpn = 0; me0.ammo = -1; me0.rp = 0; me0.wsel = null; me0.k = 0; me0.d = 0;
+      parts = []; floats = []; toastT = 0; wKey = '';
+      $('endBox').hidden = true; show('game');
+    } else if (m.t === 's') {
+      onSnap(m);
+    } else if (m.t === 'bx') {
+      if (S.bases[m.i]) { S.bases[m.i].R = 0; S.bases[m.i].owner = 0; }
+    } else if (m.t === 'kill') {
+      S.feed.push({ k: m.k, v: m.v, t: performance.now() }); if (S.feed.length > 6) S.feed.shift();
+      onKill(m);
+    } else if (m.t === 'end') {
+      S.ended = m; $('ovOpt').hidden = true; showEnd(m);
+      var won = m.mode === 'team' ? m.winner === teamOf(S.id) : m.winner === S.id;
+      (won ? [523, 659, 784] : [392, 330, 262]).forEach(function (hz, i) { tone(hz, 0.18, 'triangle', 0.06, 0, i * 0.14); });
+    } else if (m.t === 'authr') {
+      VERIF = !!m.ok; fillOwnPanel(); updCmdBtn();
+    } else if (m.t === 'cmdr') {
+      cmdSay(m.msg, m.ok);
+    } else if (m.t === 'cstate') {
+      GIFT = {}; (m.gift || []).forEach(function (id) { GIFT[id] = 1; });
+      LVOV = m.lv | 0; SPDMUL = +m.spd > 0 ? +m.spd : 1;
+      loadAccount(); wKey = '';
+      if (m.msg) cmdSay(m.msg, true);
+    } else if (m.t === 'pong') {
+      S.ping = Math.max(0, Date.now() - m.c);
+    } else if (m.t === 'full') {
+      S.fullFlag = true;
+    } else if (m.t === 'ev') {
+      toast(['Evento: chuva de pontos pelo mapa!', 'Evento: caixas especiais apareceram!', 'Evento: zona de bônus ativa!', 'Evento: zona de perigo! Fique longe da área vermelha.'][m.n] || '');
+    } else if (m.t === 'crate') {
+      toast(['Caixa: vida cheia!', 'Caixa: +5 pontos na mão!', 'Caixa: escudo por 5s!'][m.r] || '');
+    }
+  }
+
+  function onSnap(m) {
+    var now = performance.now();
+    S.snaps.push({ rt: now, p: m.p, b: m.b });
+    if (S.snaps.length > 40) S.snaps.shift();
+    S.tl = m.tl; S.sc = m.sc || [0, 0];
+    S.orbs = m.o || []; S.crates = m.c || []; S.zone = m.z || null; S.hz = m.hz || null;
+    /* tiros novos: som e fogacho de cada arma */
+    var seen = {}, shotBy = {};
+    m.b.forEach(function (b) {
+      seen[b[8]] = 1;
+      if (!S.seenB[b[8]]) { var key = b[7] + ':' + b[4]; if (!shotBy[key]) { shotBy[key] = 1; onShot(b); } }
+    });
+    S.seenB = seen;
+    onEvents(m.ev);
+    var row = null;
+    for (var i = 0; i < m.p.length; i++) if (m.p[i][0] === S.id) { row = m.p[i]; break; }
+    if (!row) return;
+    var me = S.me, was = me.alive, hpWas = me.hp, init = me.init, ptsWas = me.pts;
+    me.hp = row[4]; me.alive = !!row[5]; me.k = row[6]; me.d = row[7]; me.inv = row[8]; me.resp = row[9];
+    me.wpn = row[10] | 0; me.carry = row[11] | 0; me.pts = row[12] | 0; me.ammo = row[13] == null ? -1 : row[13]; me.rp = row[14] || 0;
+    if (!WEAP[me.wpn]) me.wpn = 0;
+    S.srv = { x: row[1], y: row[2] };
+    if (init && me.pts > ptsWas) onPoints(ptsWas, me.pts);
+    if (init && was && me.hp < hpWas - 0.5) { sfx('hit', 90, function () { tone(180, 0.12, 'sawtooth', 0.06, 70); }); gpRumble(120, 0.5); hurtAt = performance.now(); flash = 0.5; shake = Math.max(shake, 0.7); }
+    if (!me.init || !me.alive || !was || Math.hypot(row[1] - me.x, row[2] - me.y) > 90) { me.x = row[1]; me.y = row[2]; me.init = true; }
+    if (!me.alive) me.a = row[3];
+  }
+
+  /* ---------- sala ---------- */
+  var TCOL = ['#3aa0ff', '#ff5a5a'], TNAME = ['Time Azul', 'Time Vermelho'];
+  function colorOf(id) {
+    if (S.mode === 'team') return TCOL[teamOf(id)] || TCOL[0];
+    return id === S.id ? '#74d6ff' : 'hsl(' + ((id * 57) % 360) + ',80%,62%)';
+  }
+  function renderLobby() {
+    var host = S.host === S.id, h = '';
+    S.roster.forEach(function (p) {
+      var col = S.mode === 'team' ? TCOL[p.team] : 'hsl(' + ((p.id * 57) % 360) + ',80%,62%)';
+      h += '<div class="pl' + (p.id === S.id ? ' me' : '') + '"><span class="dot" style="background:' + col + '"></span><span>' + esc(p.name) + (p.v ? '<span class="vb" title="Dono verificado">&#10003;</span>' : '') + '</span><span class="tag">' +
+        (S.mode === 'team' ? TNAME[p.team] + ' · ' : '') + (p.id === S.host ? 'Anfitrião' : '') + '</span></div>';
+    });
+    $('lbList').innerHTML = h;
+    fillOwnPanel();
+    $('lbInfo').textContent = S.roster.length + ' de 20 jogadores · compartilhe o código da sala com seus amigos.';
+    $('mFfa').className = 'btn ' + (S.mode === 'ffa' ? 'sel' : 'alt');
+    $('mTeam').className = 'btn ' + (S.mode === 'team' ? 'sel' : 'alt');
+    $('mFfa').disabled = !host; $('mTeam').disabled = !host;
+    $('lbModeInfo').textContent = S.mode === 'team' ? 'Times: vence o time que somar 30 abates (ou tiver mais em 5 min).' : 'Todos contra todos: vence quem chegar a 15 abates (ou tiver mais em 4 min).';
+    var minP = S.min || 4, few = S.roster.length < minP;
+    $('btnStart').disabled = !host || few;
+    $('btnStart').textContent = few ? 'Precisa de ' + minP + ' jogadores (' + S.roster.length + '/' + minP + ')' : host ? 'Iniciar partida' : 'Aguardando o anfitrião…';
+  }
+
+  function showEnd(m) {
+    var title;
+    if (m.mode === 'team') title = m.winner < 0 ? 'Empate!' : TNAME[m.winner] + ' venceu!';
+    else title = m.winner < 0 ? 'Sem vencedor' : (m.winner === S.id ? 'Você venceu!' : nameOf(m.winner) + ' venceu!');
+    var h = '<table><tr><th>#</th><th>Jogador</th><th>Abates</th><th>Mortes</th><th>Pontos</th></tr>';
+    m.board.forEach(function (r, i) {
+      var col = m.mode === 'team' ? TCOL[r.team] : '#e8ecff';
+      h += '<tr' + (r.id === S.id ? ' style="font-weight:700"' : '') + '><td>' + (i + 1) + '</td><td style="color:' + col + '">' + esc(r.name) + '</td><td>' + r.k + '</td><td>' + r.d + '</td><td>' + (r.pts || 0) + '</td></tr>';
+    });
+    h += '</table>';
+    if (m.mode === 'team') h = '<p class="sub">Azul ' + m.sc[0] + ' x ' + m.sc[1] + ' Vermelho</p>' + h;
+    $('endTitle').textContent = title;
+    $('endTable').innerHTML = h;
+    $('endBox').hidden = false;
+  }
+
+  /* ---------- colisão (igual à do servidor): só as bases dos outros bloqueiam ---------- */
+  function pushOut(o, r) {
+    o.x = Math.min(Math.max(o.x, r), S.W - r); o.y = Math.min(Math.max(o.y, r), S.H - r);
+    for (var i = 0; i < S.bases.length; i++) {
+      var b = S.bases[i];
+      if (b.owner === S.id || !b.R) continue;
+      var dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy), m = b.R + r;
+      if (d < m) { var nx = d ? dx / d : 1, ny = d ? dy / d : 0; o.x = b.x + nx * m; o.y = b.y + ny * m; }
+    }
+    for (var j = 0; j < S.walls.length; j++) {
+      var w = S.walls[j], cx = Math.min(Math.max(o.x, w.x), w.x + w.w), cy = Math.min(Math.max(o.y, w.y), w.y + w.h);
+      var ex = o.x - cx, ey = o.y - cy, d2 = ex * ex + ey * ey;
+      if (d2 >= r * r) continue;
+      if (d2 > 1e-6) { var dd = Math.sqrt(d2); o.x = cx + ex / dd * r; o.y = cy + ey / dd * r; }
+      else { var l = o.x - w.x, rt = w.x + w.w - o.x, t = o.y - w.y, bb = w.y + w.h - o.y, mn = Math.min(l, rt, t, bb); if (mn === l) o.x = w.x - r; else if (mn === rt) o.x = w.x + w.w + r; else if (mn === t) o.y = w.y - r; else o.y = w.y + w.h + r; }
+    }
+  }
+  function legacy() { return !S.bases.length; }
+  function myBase() { for (var i = 0; i < S.bases.length; i++) if (S.bases[i].owner === S.id) return S.bases[i]; return null; }
+
+  /* ---------- comandos do dono ----------
+     Só a conta do dono vê e abre isso. A chave secreta (ADMIN_KEY do servidor) é guardada só neste aparelho e o servidor confere tudo. */
+  var CK = 'tnbo-admin-key', cmdTm = 0, VERIF = false;
+  /* selo de verificado da conta: manda o token de login (guardado pelo jogo principal neste navegador); o servidor confere no Supabase */
+  function sendSbToken() {
+    try { var j = JSON.parse(localStorage.getItem('tiro-na-base-sb-auth') || 'null'); var t = j && (j.access_token || (j.currentSession && j.currentSession.access_token)); if (t) send({ t: 'sbtoken', token: t }); } catch (e) {}
+  }
+  function sendAuth() { var k = lsGet(CK); if (k && ACCT && ACCT.owner) send({ t: 'auth', key: k }); }
+  function ownTarget() { var v = $('opT').value; return v === '' ? '' : v; }
+  function fillOwnPanel() {
+    var pn = $('ownPanel'); if (!pn) return;
+    pn.hidden = !(VERIF && ACCT && ACCT.owner);
+    if (pn.hidden) return;
+    var t = $('opT'), cur = t.value, h = '<option value="">Eu mesmo</option>';
+    S.roster.forEach(function (p) { if (p.id !== S.id) h += '<option value="' + esc(p.name) + '">' + esc(p.name) + '</option>'; });
+    t.innerHTML = h; t.value = cur; if (t.value !== cur) t.value = '';
+    if (!$('opW').options.length) {
+      var w = '', l = '', sp = '';
+      WEAP.forEach(function (x) { if (x.id !== 'rifle') w += '<option value="' + x.id + '">' + x.name + '</option>'; });
+      for (var i = 1; i <= MAXL; i++) l += '<option value="' + i + '">' + i + '</option>';
+      l += '<option value="auto">normal</option>';
+      [0.5, 1, 1.5, 2, 2.5, 3].forEach(function (v) { sp += '<option value="' + v + '"' + (v === 1 ? ' selected' : '') + '>' + String(v).replace('.', ',') + 'x</option>'; });
+      $('opW').innerHTML = w; $('opL').innerHTML = l; $('opS').innerHTML = sp;
+    }
+  }
+  $('opShop').addEventListener('click', function () { if (VERIF) { var u = shopUrl(); goShopTo(u + (u.indexOf('#') < 0 ? '#painel-dono' : '')); } });
+  /* abre o painel do dono da loja já na área de códigos (a senha do dono continua sendo pedida; tudo é validado no Supabase) */
+  $('opCodes').addEventListener('click', function () { if (VERIF) { var u = shopUrl(); goShopTo(u.split('#')[0] + '#codigos'); } });
+  $('ownPanel').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-oc]') : null; if (!b || !VERIF) return;
+    var c = b.getAttribute('data-oc'), tg = ownTarget(), a = '';
+    if (c === 'arma') a = $('opW').value; else if (c === 'nivel') a = $('opL').value; else if (c === 'velocidade') a = $('opS').value;
+    runCmd('/' + c + ' ' + a + (tg ? ' ' + tg : '') );
+  });
+  function cmdAllowed() { return !!(ACCT && ACCT.owner && (S.screen === 'game' || S.screen === 'lobby')); }
+  function updCmdBtn() { var b = $('btnCmd'); if (b) b.hidden = !(coarse && cmdAllowed()); }
+  function openCmd() { var b = $('cmdBox'), i = $('cmdIn'); b.hidden = false; i.value = '/'; keys = {}; mouse.down = false; touchFire = false; i.focus(); }
+  function closeCmd() { var b = $('cmdBox'); if (b && !b.hidden) { b.hidden = true; $('cmdIn').blur(); } }
+  function cmdSay(t, ok) {
+    var el = $('cmdMsg'); el.textContent = t || ''; el.className = ok ? 'good' : 'bad'; el.hidden = !t;
+    clearTimeout(cmdTm); cmdTm = setTimeout(function () { el.hidden = true; }, 5000);
+  }
+  function runCmd(txt) {
+    if (!cmdAllowed()) return;
+    var mt = /^\/?\s*(\S+)\s*([\s\S]*)$/.exec(String(txt || '').trim());
+    if (!mt) return;
+    var c = mt[1].toLowerCase(), args = mt[2].trim();
+    if (c === 'chave') { if (args.length < 8) return cmdSay('A chave tem 8 letras ou mais. Use: /chave SUACHAVE', false); lsSet(CK, args); sendAuth(); return cmdSay('Chave guardada. Conferindo no servidor...', true); }
+    var key = lsGet(CK);
+    if (!key) return cmdSay('Primeiro guarde a chave do servidor: /chave SUACHAVE', false);
+    if (S.ws && S.ws.readyState === 1) send({ t: 'cmd', key: key, cmd: c, args: args });
+    else cmdSay('Sem conexão com o servidor.', false);
+  }
+  $('cmdIn').addEventListener('keydown', function (e) {
+    e.stopPropagation();
+    if (e.key === 'Escape') { closeCmd(); }
+    else if (e.key === 'Enter') { var v = this.value; closeCmd(); if (v.replace('/', '').trim()) runCmd(v); }
+  });
+  $('cmdIn').addEventListener('keyup', function (e) { e.stopPropagation(); });
+  $('btnCmd').addEventListener('click', function () { if (cmdAllowed()) openCmd(); });
+
+  /* ---------- controles ---------- */
+  var cv = $('cv'), ctx = cv.getContext('2d');
+  var cssW = 0, cssH = 0, dpr = 1, camX = 0, camY = 0, sc = 1;
+  var keys = {}, mouse = { x: 0, y: 0, down: false, has: false };
+  var inp = { mx: 0, my: 0, a: 0, f: false };
+  var STICK_R = 55;
+  var sticks = { L: { id: null, ox: 0, oy: 0, x: 0, y: 0 }, R: { id: null, ox: 0, oy: 0, x: 0, y: 0 } };
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var ww = window.innerWidth, wh = window.innerHeight;
+    if (fmtMode === 'h' && !coarse) { cssW = Math.floor(Math.min(ww, wh * 16 / 9)); cssH = Math.floor(cssW * 9 / 16); }
+    else { cssW = ww; cssH = wh; }
+    offX = Math.floor((ww - cssW) / 2); offY = Math.floor((wh - cssH) / 2);
+    cv.style.left = offX + 'px'; cv.style.top = offY + 'px'; cv.style.width = cssW + 'px'; cv.style.height = cssH + 'px';
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
+  }
+  window.addEventListener('resize', resize);
+
+  var GAMEKEYS = { w: 1, a: 1, s: 1, d: 1, arrowup: 1, arrowdown: 1, arrowleft: 1, arrowright: 1, ' ': 1 };
+  window.addEventListener('keydown', function (e) {
+    var k = e.key.toLowerCase();
+    if (!$('ovOpt').hidden) { if (k === 'escape' || k === 'p') closeOpt(); return; }
+    /* "/" abre os comandos, só para o dono; para qualquer outra conta não acontece nada */
+    if (k === '/' && cmdAllowed() && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) { openCmd(); e.preventDefault(); return; }
+    if (S.screen !== 'game') return;
+    if (k === 'escape' || k === 'p') { openOpt(); return; }
+    ensureAudio();
+    if (/^[0-9]$/.test(k)) { selWeapon(k === '0' ? 9 : +k - 1); return; }
+    if (k === 'q') { cycleW(-1); return; }
+    if (k === 'e') { cycleW(1); return; }
+    if (k === 'r') { reloadW(); return; }
+    if (GAMEKEYS[k]) { keys[k] = true; e.preventDefault(); }
+    if (e.key === 'Tab') { S.showBoard = true; e.preventDefault(); }
+  });
+  window.addEventListener('keyup', function (e) {
+    var k = e.key.toLowerCase();
+    if (GAMEKEYS[k]) keys[k] = false;
+    if (e.key === 'Tab') S.showBoard = false;
+  });
+  window.addEventListener('blur', function () { keys = {}; mouse.down = false; });
+  cv.addEventListener('mousemove', function (e) { mouse.x = e.clientX - offX; mouse.y = e.clientY - offY; mouse.has = true; gpPref = false; });
+  cv.addEventListener('mousedown', function (e) { if (S.touch) return; ensureAudio(); if (e.button !== 0) return; mouse.x = e.clientX - offX; mouse.y = e.clientY - offY; mouse.has = true; mouse.down = true; gpPref = false; e.preventDefault(); });
+  window.addEventListener('mouseup', function () { mouse.down = false; });
+  cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  function side(x) { return x < cssW / 2 ? 'L' : 'R'; }
+  cv.addEventListener('touchstart', function (e) {
+    S.touch = true; gpPref = false; ensureAudio(); e.preventDefault();
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i], s = sticks[side(t.clientX - offX)];
+      if (s.id === null) { s.id = t.identifier; s.ox = s.x = t.clientX - offX; s.oy = s.y = t.clientY - offY; }
+    }
+  }, { passive: false });
+  cv.addEventListener('touchmove', function (e) {
+    e.preventDefault();
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i];
+      ['L', 'R'].forEach(function (k) { if (sticks[k].id === t.identifier) { sticks[k].x = t.clientX - offX; sticks[k].y = t.clientY - offY; } });
+    }
+  }, { passive: false });
+  function touchEnd(e) {
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i];
+      ['L', 'R'].forEach(function (k) { if (sticks[k].id === t.identifier) sticks[k].id = null; });
+    }
+  }
+  cv.addEventListener('touchend', touchEnd); cv.addEventListener('touchcancel', touchEnd);
+
+  function toScreen(x, y) { return { x: (x - camX) * sc, y: (y - camY) * sc }; }
+  function readInput() {
+    var mx = 0, my = 0, a = inp.a, f = false;
+    if (keys.a || keys.arrowleft) mx -= 1; if (keys.d || keys.arrowright) mx += 1;
+    if (keys.w || keys.arrowup) my -= 1; if (keys.s || keys.arrowdown) my += 1;
+    if (S.touch) {
+      var L = sticks.L, R = sticks.R, dx, dy, d;
+      if (L.id !== null) { dx = L.x - L.ox; dy = L.y - L.oy; d = Math.hypot(dx, dy); if (d > 8) { var k = Math.min(1, d / STICK_R); mx += dx / d * k; my += dy / d * k; } }
+      if (R.id !== null) { dx = R.x - R.ox; dy = R.y - R.oy; d = Math.hypot(dx, dy); if (d > 12) { a = Math.atan2(dy, dx); f = d > 30; } }
+    } else if (!gpPref) {
+      if (mouse.has) { var p = toScreen(S.me.x, S.me.y); a = Math.atan2(mouse.y - p.y, mouse.x - p.x); }
+      f = mouse.down || !!keys[' '];
+    }
+    var l = Math.hypot(mx, my); if (l > 1) { mx /= l; my /= l; }
+    if (gp.mv.m) { mx = gp.mv.x * gpSpd; my = gp.mv.y * gpSpd; }
+    if (gpPref) { if (gp.av.m) a = gp.aa; f = gp.fire; }
+    /* botão FOGO: sem o stick de mira, mira no inimigo mais próximo */
+    if (touchFire) {
+      f = true;
+      if (sticks.R.id === null) { var near = nearestFoe(520, null, a); if (near !== null) a = near; }
+    }
+    /* mira assistida: igual ao jogo principal (controle: escolha do jogador; toque: leve) */
+    var asst = null;
+    if (gpPref && gpPad()) asst = gpAim === 'o' ? null : GP_AIM[gpAim];
+    else if (S.touch) asst = GP_AIM.l;
+    if (asst && f) { var tg = nearestFoe(asst.range, asst.cone, a); if (tg !== null) a += angDiff(a, tg) * asst.k; }
+    if (!$('ovOpt').hidden) { mx = 0; my = 0; f = false; }
+    inp.mx = mx; inp.my = my; inp.a = a; inp.f = f && S.me.alive;
+  }
+  function angDiff(a, b) { return Math.atan2(Math.sin(b - a), Math.cos(b - a)); }
+  function nearestFoe(range, cone, aim) {
+    var last = S.snaps[S.snaps.length - 1]; if (!last) return null;
+    var best = null, score = cone === null ? range : cone;
+    last.p.forEach(function (r) {
+      if (r[0] === S.id || !r[5] || (S.mode === 'team' && teamOf(r[0]) === teamOf(S.id))) return;
+      var d = Math.hypot(r[1] - S.me.x, r[2] - S.me.y), ang = Math.atan2(r[2] - S.me.y, r[1] - S.me.x);
+      var v = cone === null ? d : Math.abs(angDiff(aim, ang));
+      if (d < range && v < score) { score = v; best = ang; }
+    });
+    return best;
+  }
+
+  /* envia o que o jogador quer fazer (só quando muda, ou a cada 300 ms) */
+  var lastSent = '', lastSentAt = 0;
+  setInterval(function () {
+    if (S.screen !== 'game') { lastSent = ''; return; }
+    var msg = { t: 'in', mx: Math.round(inp.mx * 100) / 100, my: Math.round(inp.my * 100) / 100, a: Math.round(inp.a * 25) / 25, f: inp.f };
+    var key = JSON.stringify(msg), now = performance.now();
+    if (key !== lastSent || now - lastSentAt > 300) { send(msg); lastSent = key; lastSentAt = now; }
+  }, 50);
+  setInterval(function () { if (S.ws) send({ t: 'ping', c: Date.now() }); }, 2000);
+
+  /* ==================== desenho, armas e HUD (iguais aos do jogo original) ==================== */
+  var COL = { bg: '#0a111d', arena: '#0d1626', panel: '#121c30', line: '#233250', fg: '#e8eefb', muted: '#8c9bb8', player: '#74d6ff', safe: '#46d3c4', orb: '#ffc857', foe: '#ff6b6b', fast: '#ff9f68', shoot: '#b794ff', danger: '#ff5d5d' };
+  var FD = "'Chakra Petch','Trebuchet MS',system-ui,sans-serif", FM = "'JetBrains Mono',ui-monospace,Menlo,monospace";
+  var CAP = 25, MAXL = 12;
+  var NB_COL = ['foe', 'fast', 'foe', 'shoot', 'foe', 'fast', 'foe', 'shoot', 'foe', 'fast', 'foe', 'foe', 'fast', 'shoot', 'foe', 'foe'];
+  var clock = 0, shake = 0, flash = 0, parts = [], floats = [], toastMsg = '', toastT = 0, wKey = '', wEls = [], cacheTxt = {};
+
+  /* arsenal: custo = pontos ENTREGUES na partida; bl/bw/bc = cano desenhado no jogador; mag/move como no original */
+  var WEAP = [
+    { id: 'rifle',   name: 'Fuzil',              abbr: 'FUZIL',  cost: 0,    move: 1,    bl: 8,  bw: 5, bc: 'fg' },
+    { id: 'smg',     name: 'SMG',                abbr: 'SMG',    cost: 100,  move: 1,    bl: 6,  bw: 4, bc: 'orb' },
+    { id: 'pistol',  name: 'Pistola',            abbr: 'PISTO',  cost: 150,  move: 1,    bl: 5,  bw: 4, bc: 'fg' },
+    { id: 'shotgun', name: 'Escopeta',           abbr: 'ESCOP',  cost: 200,  move: 1,    bl: 10, bw: 7, bc: 'fast' },
+    { id: 'burst',   name: 'Rifle de rajada',    abbr: 'RAJAD',  cost: 300,  move: 1,    bl: 9,  bw: 5, bc: 'orb' },
+    { id: 'sniper',  name: 'Sniper',             abbr: 'SNIPER', cost: 400,  move: 1,    bl: 15, bw: 3, bc: 'fg' },
+    { id: 'mg',      name: 'Metralhadora',       abbr: 'METRA',  cost: 500,  move: 0.7,  bl: 11, bw: 6, bc: 'orb', mag: 60, reload: 2.4 },
+    { id: 'energy',  name: 'Pistola de energia', abbr: 'ENERG',  cost: 600,  move: 1,    bl: 8,  bw: 5, bc: 'shoot' },
+    { id: 'plasma',  name: 'Rifle de plasma',    abbr: 'PLASM',  cost: 750,  move: 1,    bl: 12, bw: 5, bc: 'safe' },
+    { id: 'cannon',  name: 'Canhão de energia',  abbr: 'CANHÃO', cost: 1000, move: 0.85, bl: 14, bw: 9, bc: 'shoot' },
+    /* armas da loja: só aparecem para quem comprou na conta (cost 0 = não depende de pontos) */
+    { id: 'revolver', name: 'Revólver',        abbr: 'REVOL', cost: 0, store: true, move: 1,    bl: 9,  bw: 5, bc: 'orb',    mag: 6,  reload: 1.6 },
+    { id: 'dual',     name: 'Pistolas duplas', abbr: 'DUPLA', cost: 0, store: true, move: 1.03, bl: 6,  bw: 3, bc: 'player' },
+    { id: 'flame',    name: 'Lança-chamas',    abbr: 'CHAMA', cost: 0, store: true, move: 0.9,  bl: 7,  bw: 8, bc: 'fast',   mag: 90, reload: 2.8 },
+    { id: 'carbine',  name: 'Carabina tática', abbr: 'CARAB', cost: 0, store: true, move: 1,    bl: 13, bw: 4, bc: 'safe' },
+    { id: 'darts',    name: 'Lança-dardos',    abbr: 'DARDO', cost: 0, store: true, move: 1,    bl: 9,  bw: 3, bc: 'foe' },
+    { id: 'rail',     name: 'Canhão elétrico', abbr: 'RAIL',  cost: 0, store: true, move: 0.9,  bl: 17, bw: 4, bc: 'shoot',  mag: 2,  reload: 1.8 }
+  ];
+  /* ---------- conta e inventário (lidos do jogo principal, neste navegador) ----------
+     Nome, armas compradas, mochila, personagem, equipamento, melhorias, skins e acessório vão para a partida online. */
+  var OWN = {}, ACCT = null, PROF = null, GIFT = {}, LVOV = 0, SPDMUL = 1, OWNER_NAMES = ['enaljack299', 'fellypachorax'];
+  var BAGS = { padrao: [25, 1, 'round', '#3d4f73', '#5b6f99'], urbana: [28, 1.02, 'round', '#8fa3c7', '#5b6b8c'], leve: [30, 1, 'box', '#6e7f9f', '#44526f'],
+    campo: [32, 0.99, 'camo', '#5f7a45', '#3d5230'], grande: [35, 0.98, 'box', '#7a5a3c', '#523a25'], tatica: [36, 1, 'tac', '#2f3438', '#8a949f'],
+    militar: [40, 0.97, 'camo', '#4a6338', '#2c3a20'], assalto: [42, 0.96, 'tac', '#1f2429', '#c9a14a'], futurista: [38, 1.03, 'fut', '#0b2a33', '#00e5ff'],
+    ouro: [48, 1, 'gold', '#b8862b', '#ffd86b'], quantica: [44, 1.05, 'fut', '#1d1038', '#b794ff'], grena: [50, 1.04, 'gold', '#6d1128', '#ff4d7d'] };
+  var PERSN = { padrao: [100, 1, 0], escudeiro: [130, 0.95, 0], velocista: [85, 1.15, 0], coletor: [100, 1, 25], veterano: [125, 1.08, 0] };
+  var EQUIPN = { nenhum: {}, capacete: { hp: 15 }, colete: { hp: 10 }, colete2: { hp: 25, spd: 0.97 }, botas: { spd: 1.06 }, luvas: { rl: 0.8 }, imas: { mag: 20 }, exo: { hp: 15, spd: 1.04, rl: 0.9 } };
+  var SKINA = { ouro: '#ffc857', rosa: '#ff6bd6', toxico: '#9dff5c', gelo: '#bfeaff', rubi: '#e0354f', neon: '#00f0ff', solar: '#ff7a1a', fio: '#ff4d7d', real: '#ffd86b' };
+  var TITLES = { cacador: '★', atirador: '✦', lenda: '♛', mestre: '❖' };
+  function lsJson(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? d : v; } catch (e) { return d; } }
+  function normN(n) { return String(n || '').replace(/[^\p{L}\p{N}_\- ]/gu, '').trim().slice(0, 16); }
+  function loadAccount() {
+    var act = lsJson('tiro-na-base-conta-ativa', null), accs = lsJson('tiro-na-base-contas', []), a = null, i;
+    if (!Array.isArray(accs)) accs = [];
+    for (i = 0; i < accs.length; i++) if (accs[i] && accs[i].id === act) a = accs[i];
+    if (a && a.merged && a.mergedInto) for (i = 0; i < accs.length; i++) if (accs[i] && accs[i].id === a.mergedInto) a = accs[i];
+    ACCT = a && normN(a.name) ? { id: a.id, name: normN(a.name), owner: !!(a.owner || OWNER_NAMES.indexOf(normN(a.name).toLowerCase()) >= 0) } : null;
+    var inv = lsJson('tiro-na-base-inv' + (a && !a.legacy ? '@' + a.id : ''), {});
+    if (!inv || typeof inv !== 'object') inv = {};
+    var own = inv.own && typeof inv.own === 'object' ? inv.own : {}, eq = inv.eq && typeof inv.eq === 'object' ? inv.eq : {}, up = inv.up && typeof inv.up === 'object' ? inv.up : {};
+    /* itens criados pelo ADM na loja (mochilas e skins) */
+    var cat = lsJson('tiro-na-base-catalogo', {}), cadd = {}, cdel = (cat && cat.del) || {};
+    ((cat && cat.add) || []).forEach(function (x) { if (x && x.cat && x.sid) cadd[x.cat + ':' + x.sid] = x.x || {}; });
+    function pick(c, def) {
+      var id = String(eq[c] || '');
+      if (!id || id.indexOf(c + ':') !== 0 || cdel[id]) return def;
+      return (own[id] || id === c + ':' + def) ? id.slice(c.length + 1) : def;
+    }
+    function upl(k) { return Math.max(0, Math.min(3, +up[k] | 0)); }
+    var bs = pick('mochila', 'padrao'), bagX = BAGS[bs] ? { cap: BAGS[bs][0], spd: BAGS[bs][1], shape: BAGS[bs][2], col: BAGS[bs][3], col2: BAGS[bs][4] } : (cadd['mochila:' + bs] || BAGS.padrao && { cap: 25, spd: 1, shape: 'round', col: '#3d4f73', col2: '#5b6f99' });
+    var pe = PERSN[pick('pers', 'padrao')] || PERSN.padrao, ee = EQUIPN[pick('equip', 'nenhum')] || {};
+    var sp = pick('skinpers', 'padrao'), sa = pick('skinarma', 'padrao'), ac = pick('acess', 'nenhum'), ti = pick('titulo', 'novato');
+    var body = SKINS[sp] || (cadd['skinpers:' + sp] && cadd['skinpers:' + sp].col) || null;
+    var sarma = SKINA[sa] || (cadd['skinarma:' + sa] && cadd['skinarma:' + sa].col) || null;
+    PROF = {
+      hp: Math.round(pe[0] + (ee.hp || 0) + 10 * upl('hp')),
+      spd: Math.round(pe[1] * (ee.spd || 1) * (bagX.spd || 1) * (1 + 0.04 * upl('spd')) * 1000) / 1000,
+      cap: bagX.cap || 25, mag: 70 + pe[2] + (ee.mag || 0) + 18 * upl('mag'), rl: ee.rl || 1,
+      bag: { shape: bagX.shape || 'round', col: bagX.col || '#3d4f73', col2: bagX.col2 || '#5b6f99' },
+      body: body, fio: sp === 'fio', sa: sarma, acc: ac, ic: TITLES[ti] || ''
+    };
+    var o = {};
+    WEAP.forEach(function (w, i) { if (i > 0 && own['arma:' + w.id]) o[w.id] = 1; });
+    for (var gk in GIFT) o[gk] = 1;
+    OWN = o;
+    return Object.keys(o);
+  }
+  function sendProfile() {
+    var ids = Object.keys(OWN), P = PROF || {};
+    send({ t: 'own', ids: ids }); send({ t: 'skin', c: P.body || null, f: !!P.fio });
+    if (PROF && S.srvProf) send({ t: 'profile', own: ids, hp: P.hp, spd: P.spd, cap: P.cap, mag: P.mag, rl: P.rl, bag: P.bag, body: P.body, fio: P.fio, sa: P.sa, acc: P.acc, ic: P.ic });
+    CAP = (PROF && S.srvProf) ? P.cap : 25;
+  }
+  function readOwned() { return loadAccount(); }
+  function applyAccountToMenu() {
+    loadAccount();
+    var inp = $('inName'), note = $('acctNote');
+    if (!note) return;
+    if (ACCT) {
+      inp.value = ACCT.name; inp.readOnly = true;
+      note.textContent = 'Conta: ' + ACCT.name + ' (#' + ACCT.id + '). Nome, armas, mochila e itens vêm da sua conta.';
+    } else {
+      inp.readOnly = false;
+      note.textContent = 'Nenhuma conta encontrada neste navegador. Entre na conta no jogo principal (mesma pasta/site) para usar seu nome e seus itens.';
+    }
+  }
+  var SKINS = { coral: '#ff8a7a', violeta: '#b794ff', ouro: '#ffc857', esmeralda: '#5cff9d', grena: '#e0476a', prata: '#c9d1e0', neon: '#00e5ff', real: '#ffd36b', fio: '#9e1b3d' };
+  function readSkin() { return { c: PROF ? PROF.body : null, f: !!(PROF && PROF.fio) }; }
+  function hpMaxOf(id) { var lk = S.looks && S.looks[id]; return lk && lk.hp ? lk.hp : 100; }
+  function usable(w, pts) { return (!!OWN[w.id] && (w.store || S.srvProf)) || (!w.store && pts >= w.cost); }
+  function need(L) { return 2 + 3 * L; }
+  function stats(L) {
+    return { delay: Math.max(0.075, 0.34 * Math.pow(0.9, L - 1)), dmg: 10 + 3 * (L - 1), speed: 520 + 28 * (L - 1), shots: Math.min(4, 1 + Math.floor((L - 1) / 3)), pierce: L >= 8 ? 1 : 0 };
+  }
+  var lvCache = { b: -1, L: 1, xp: 0 };
+  /* nível e xp só dependem dos pontos entregues (igual ao gainPoint do original) */
+  function lvInfo(b) {
+    if (lvCache.b === b) return lvCache;
+    var L = 1, xp = 0;
+    for (var i = 0; i < b; i++) { if (L < MAXL) { xp++; while (L < MAXL && xp >= need(L)) { xp -= need(L); L++; } if (L >= MAXL) xp = 0; } }
+    lvCache = { b: b, L: L, xp: xp };
+    return lvCache;
+  }
+
+  function rgba(c, a) {
+    c = String(c);
+    if (c.charAt(0) === '#') { var n = parseInt(c.slice(1), 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
+    return c.replace(/^hsl\((.*)\)$/, 'hsla($1,' + a + ')');
+  }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  /* ---------- avisos, partículas ---------- */
+  function toast(msg) { toastMsg = msg; toastT = 2.4; }
+  function burst(x, y, col, n, speed) {
+    if (parts.length > 300) return;
+    for (var i = 0; i < n; i++) { var a = Math.random() * 6.283, s = speed * (0.3 + Math.random() * 0.7); parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.25 + Math.random() * 0.3, max: 0.55, size: 1.5 + Math.random() * 1.7, col: col }); }
+  }
+  function ring(x, y, col, r0, grow, life) { if (parts.length > 300) return; parts.push({ ring: true, x: x, y: y, r: r0, grow: grow, life: life, max: life, col: col, vx: 0, vy: 0 }); }
+  function updateFx(dt) {
+    var i;
+    for (i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i]; p.life -= dt;
+      if (p.ring) p.r += p.grow * dt; else { p.x += p.vx * dt; p.y += p.vy * dt; var pf = Math.max(0, 1 - 4 * dt); p.vx *= pf; p.vy *= pf; }
+      if (p.life <= 0) parts.splice(i, 1);
+    }
+    for (i = floats.length - 1; i >= 0; i--) { var f = floats[i]; f.life -= dt; f.y -= 26 * dt; if (f.life <= 0) floats.splice(i, 1); }
+    if (floats.length > 40) floats.splice(0, floats.length - 40);
+    for (i = 0; i < S.bases.length; i++) S.bases[i].pulse = Math.max(0, S.bases[i].pulse - dt * 1.8);
+    shake = Math.max(0, shake - dt * 2.5); flash = Math.max(0, flash - dt * 2.2);
+    if (toastT > 0) toastT -= dt;
+  }
+
+  /* ---------- tiros novos e eventos vindos do servidor ---------- */
+  function onShot(b) {
+    var w = b[4] | 0, mine = b[7] === S.id, mx = b[0], my = b[1];
+    if (w === 3) burst(mx, my, COL.fast, 5, 170);
+    else if (w === 8) ring(mx, my, COL.safe, 4, 80, 0.2);
+    else if (w === 9) { burst(mx, my, COL.shoot, 8, 200); if (mine) shake = Math.max(shake, 0.4); }
+    else if (w === 7) ring(mx, my, COL.shoot, 4, 70, 0.2);
+    if (!mine) {
+      if (Math.hypot(mx - S.me.x, my - S.me.y) < 520) sfx('eshoot', 70, function () { tone(170, 0.05, 'square', 0.012, 90); });
+      return;
+    }
+    var lv = LVOV || lvInfo(S.me.pts).L;
+    var f = [
+      function () { sfx('shoot', 70, function () { tone(280 + lv * 14, 0.05, 'square', 0.018, 140); }); },
+      function () { sfx('shoot', 40, function () { tone(420 + lv * 10, 0.035, 'square', 0.014, 230); }); },
+      function () { sfx('shoot', 60, function () { tone(330, 0.05, 'square', 0.02, 160); }); },
+      function () { sfx('shoot', 70, function () { tone(150, 0.14, 'sawtooth', 0.04, 45); }); },
+      function () { sfx('shoot', 60, function () { tone(300, 0.1, 'square', 0.025, 150); }); },
+      function () { sfx('shoot', 70, function () { tone(520, 0.05, 'square', 0.03, 200); tone(160, 0.22, 'sawtooth', 0.04, 50); }); },
+      function () { sfx('shoot', 50, function () { tone(200, 0.06, 'square', 0.02, 100); }); },
+      function () { sfx('shoot', 70, function () { tone(900, 0.14, 'sine', 0.03, 320); tone(1300, 0.08, 'triangle', 0.015, 500); }); },
+      function () { sfx('shoot', 70, function () { tone(700, 0.12, 'sine', 0.03, 260); }); },
+      function () { sfx('shoot', 90, function () { tone(90, 0.3, 'sawtooth', 0.06, 35); }); }
+    ];
+    if (f[w]) f[w]();
+  }
+  function onEvents(ev) {
+    if (!ev) return;
+    ev.forEach(function (e) {
+      var t = e[0], x = e[1], y = e[2], bb;
+      if (t === 0) {
+        if (e[3] === 7) { burst(x, y, COL.shoot, 8, 190); ring(x, y, COL.safe, 6, 110, 0.28); } else burst(x, y, COL.fg, 2, 110);
+        if (Math.hypot(x - S.me.x, y - S.me.y) < 700) sfx('hit', 35, function () { tone(200, 0.04, 'triangle', 0.025, 120); });
+      } else if (t === 1) {
+        bb = S.bases[e[3]]; burst(x, y, bb ? baseColor(bb) : COL.fg, 3, 110); if (bb) bb.pulse = Math.max(bb.pulse, 0.5);
+      } else if (t === 2) {
+        ring(x, y, COL.orb, S.R, 40, 0.25);
+        if (e[3] === S.id) sfx('pick', 40, function () { tone(660, 0.07, 'sine', 0.04, 990); });
+      } else if (t === 3) {
+        bb = S.bases[e[3]];
+        if (bb) {
+          bb.pulse = 1; floats.push({ x: x + Math.random() * 28 - 14, y: y - bb.R * 0.35, text: '+1', col: baseColor(bb), life: 0.8 });
+          if (bb.owner === S.id) sfx('deliver', 45, function () { tone(520 + Math.min(lvInfo(S.me.pts).L, 12) * 20, 0.09, 'sine', 0.05, 900); });
+        }
+      }
+    });
+  }
+  /* pontos entregues: armas novas e nível (mesmos avisos do original) */
+  function onPoints(prev, cur) {
+    var a = lvInfo(prev).L, b = lvInfo(cur).L, mb = myBase();
+    WEAP.forEach(function (w, i) {
+      if (!w.store && !OWN[w.id] && i > 0 && w.cost > prev && w.cost <= cur) {
+        toast('Nova arma: ' + w.name + '. ' + (coarse ? 'Toque nela no topo.' : 'Tecle ' + (i === 9 ? '0' : i + 1) + '.'));
+        tone(784, 0.1, 'triangle', 0.05, null, 0.28); tone(1047, 0.16, 'triangle', 0.05, null, 0.36);
+      }
+    });
+    if (b > a) {
+      var sn = stats(b), sp = stats(a), msg = 'Tiro nível ' + b + ': ';
+      if (sn.shots > sp.shots) msg += sn.shots + ' disparos por vez'; else if (sn.pierce > sp.pierce) msg += 'o tiro atravessa inimigos'; else msg += 'mais rápido e mais forte';
+      toast(msg);
+      if (mb) { burst(mb.x, mb.y, COL.orb, 22, 240); ring(mb.x, mb.y, COL.orb, mb.R, 160, 0.5); }
+      tone(523, 0.12, 'triangle', 0.05, null, 0); tone(659, 0.12, 'triangle', 0.05, null, 0.09); tone(784, 0.18, 'triangle', 0.05, null, 0.18);
+    }
+  }
+
+  /* ---------- trocar de arma e recarregar ---------- */
+  function curW() { var ws = S.me.wsel; return ws && performance.now() - ws.t < 500 ? ws.i : S.me.wpn; }
+  function selWeapon(i) {
+    var me = S.me; if (S.screen !== 'game' || !me.alive || !$('ovOpt').hidden) return;
+    var w = WEAP[i]; if (!w) return;
+    ensureAudio();
+    if (!usable(w, me.pts)) { if (w.store) { toast(w.name + ': compre na loja para usar.'); return; } toast(w.name + ' libera com ' + w.cost + ' pontos. Faltam ' + (w.cost - me.pts) + '.'); return; }
+    if (i !== curW()) { toast(w.name); tone(380, 0.05, 'triangle', 0.04, 560); }
+    me.wsel = { i: i, t: performance.now() };
+    send({ t: 'wpn', i: i });
+  }
+  function cycleW(dir) {
+    var n = WEAP.length, i = curW();
+    for (var k = 0; k < n; k++) { i = (i + dir + n) % n; if (usable(WEAP[i], S.me.pts)) { selWeapon(i); return; } }
+  }
+  function reloadW() { if (S.screen === 'game' && S.me.alive && $('ovOpt').hidden) { send({ t: 'rl' }); if (WEAP[S.me.wpn].mag) tone(240, 0.07, 'square', 0.03, 120); } }
+  function buildBar() {
+    var bar = $('wbar'); bar.innerHTML = ''; wEls = []; wKey = '';
+    WEAP.forEach(function (w, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'wbtn';
+      var k = document.createElement('span'); k.className = 'wk'; k.textContent = i > 9 ? '' : i === 9 ? '0' : String(i + 1);
+      var n = document.createElement('span'); n.className = 'wn'; n.textContent = w.abbr;
+      var c = document.createElement('span'); c.className = 'wc';
+      b.appendChild(k); b.appendChild(n); b.appendChild(c);
+      b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      b.addEventListener('click', function () { selWeapon(i); b.blur(); });
+      bar.appendChild(b); wEls.push({ b: b, c: c });
+    });
+  }
+  function setTxt(id, v) { if (cacheTxt[id] !== v) { cacheTxt[id] = v; $(id).textContent = v; } }
+  function renderBar() {
+    var me = S.me, cw = curW(), key = cw + '|' + me.ammo + '|' + (me.rp > 0 ? 1 : 0) + '|' + me.pts + '|' + Object.keys(OWN).join(',');
+    if (key !== wKey) {
+      wKey = key;
+      WEAP.forEach(function (w, i) {
+        var un = usable(w, me.pts), on = i === cw, el = wEls[i];
+        el.b.style.display = (w.store && !OWN[w.id]) ? 'none' : '';
+        el.b.className = 'wbtn' + (on ? ' on' : '') + (un ? '' : ' locked');
+        el.b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        el.b.title = w.name + (un ? '' : ' (' + w.cost + ' pontos)');
+        el.c.textContent = !un ? String(w.cost) : w.mag ? (on ? (me.rp > 0 ? '...' : String(me.ammo)) : String(w.mag)) : '';
+      });
+    }
+    if (coarse) { var wq = WEAP[cw]; setTxt('tbWpn', wq.abbr); setTxt('tbAmmo', wq.mag ? (me.rp > 0 ? '...' : String(me.ammo)) : 'RECARGA'); }
+  }
+
+  /* velocidade igual à do servidor: carga, arma e zona de bônus */
+  function mySpeed() {
+    var me = S.me, zn = S.zone && Math.hypot(me.x - S.zone[0], me.y - S.zone[1]) < S.zone[2];
+    return S.speed * (PROF && S.srvProf ? PROF.spd : 1) * (1 - 0.012 * me.carry) * WEAP[me.wpn].move * (zn ? 1.25 : 1) * SPDMUL;
+  }
+
+  /* ---------- desenho ---------- */
+  function lerpAng(a, b, f) { var d = ((b - a + Math.PI * 3) % (Math.PI * 2)) - Math.PI; return a + d * f; }
+  function interpolated() {
+    var sn = S.snaps; if (!sn.length) return null;
+    var rt = performance.now() - 110, A = null, B = null;
+    for (var i = sn.length - 1; i >= 0; i--) if (sn[i].rt <= rt) { A = sn[i]; B = sn[i + 1] || null; break; }
+    if (!A) A = sn[0];
+    var f = B ? Math.min(1, Math.max(0, (rt - A.rt) / (B.rt - A.rt))) : 0, bm = {}, out = {};
+    if (B) B.p.forEach(function (r) { bm[r[0]] = r; });
+    A.p.forEach(function (r) {
+      var q = bm[r[0]], o = { x: r[1], y: r[2], a: r[3], hp: r[4], alive: r[5], k: r[6], d: r[7], inv: r[8], wpn: r[10] | 0, carry: r[11] | 0, pts: r[12] | 0, rp: r[14] || 0 };
+      if (q && r[5] && q[5]) { o.x = r[1] + (q[1] - r[1]) * f; o.y = r[2] + (q[2] - r[2]) * f; o.a = lerpAng(r[3], q[3], f); }
+      out[r[0]] = o;
+    });
+    return out;
+  }
+  function vis(x, y, m) { return x > camX - m && x < camX + cssW / sc + m && y > camY - m && y < camY + cssH / sc + m; }
+  function baseColor(b) {
+    if (b.sc && S.mode !== 'team') return b.sc;
+    if (b.owner === S.id) return COL.safe;
+    if (b.owner) return colorOf(b.owner);
+    return b.i ? COL[NB_COL[(b.i - 1) % 16]] : COL.muted;
+  }
+  function baseName(b) { return b.owner === S.id ? 'BASE' : b.owner ? nameOf(b.owner).slice(0, 8) : (b.i ? 'B' + b.i : 'LIVRE'); }
+  function drawBase(b) {
+    if (!b.R) return;
+    var col = baseColor(b), R = b.R, g;
+    g = ctx.createRadialGradient(b.x, b.y, R * 0.15, b.x, b.y, R);
+    g.addColorStop(0, rgba(col, 0.05 + b.pulse * 0.1)); g.addColorStop(1, rgba(col, 0.16 + b.pulse * 0.18));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, R, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = rgba(col, 0.9); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(b.x, b.y, R, 0, 6.283); ctx.stroke();
+    if (b.fio) { ctx.strokeStyle = rgba('#f3d27a', 0.85); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(b.x, b.y, R - 5, 0, 6.283); ctx.stroke(); }
+    ctx.strokeStyle = rgba(col, 0.45); ctx.lineWidth = 2; ctx.setLineDash([6, 10]); ctx.lineDashOffset = -clock * 14;
+    ctx.beginPath(); ctx.arc(b.x, b.y, R - 12, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
+    if (b.pulse > 0) { ctx.strokeStyle = rgba(col, b.pulse * 0.5); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(b.x, b.y, R + (1 - b.pulse) * 16, 0, 6.283); ctx.stroke(); }
+    ctx.fillStyle = rgba(col, 0.6); ctx.font = '600 ' + Math.max(10, Math.round(R * 0.2)) + 'px ' + FD;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(baseName(b), b.x, b.y + R * 0.42); ctx.textBaseline = 'alphabetic';
+  }
+  /* o tiro de cada arma tem o visual do original */
+  function drawBullet(b, el) {
+    var w = b[4] | 0, spd = b[5] || S.bspeed, age = (b[6] || 0) / 1000 + el, x = b[0] + Math.cos(b[2]) * spd * el, y = b[1] + Math.sin(b[2]) * spd * el;
+    var vx = Math.cos(b[2]) * spd, vy = Math.sin(b[2]) * spd;
+    if (w === 7) {
+      var pu = 1 + Math.sin(clock * 22 + age * 30) * 0.18, oa = age * 26;
+      ctx.strokeStyle = rgba(COL.shoot, 0.45); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - vx * 0.05, y - vy * 0.05); ctx.stroke();
+      ctx.fillStyle = rgba(COL.shoot, 0.22); ctx.beginPath(); ctx.arc(x, y, 13 * pu, 0, 6.283); ctx.fill();
+      ctx.fillStyle = rgba(COL.safe, 0.5); ctx.beginPath(); ctx.arc(x, y, 8 * pu, 0, 6.283); ctx.fill();
+      ctx.fillStyle = COL.fg; ctx.beginPath(); ctx.arc(x, y, 3.6, 0, 6.283); ctx.fill();
+      ctx.fillStyle = COL.shoot; ctx.beginPath(); ctx.arc(x + Math.cos(oa) * 9, y + Math.sin(oa) * 9, 2, 0, 6.283); ctx.fill();
+      ctx.fillStyle = COL.safe; ctx.beginPath(); ctx.arc(x - Math.cos(oa) * 9, y - Math.sin(oa) * 9, 2, 0, 6.283); ctx.fill();
+      return;
+    }
+    if (w === 3) {
+      ctx.fillStyle = rgba(COL.fast, 0.3); ctx.beginPath(); ctx.arc(x, y, 5.5, 0, 6.283); ctx.fill();
+      ctx.fillStyle = COL.fast; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.283); ctx.fill();
+      return;
+    }
+    if (w === 12) {
+      var fa = Math.min(1, Math.max(0, 1 - age / 0.34));
+      ctx.fillStyle = rgba(COL.fast, 0.14 + 0.4 * fa); ctx.beginPath(); ctx.arc(x, y, 3 + age * 22, 0, 6.283); ctx.fill();
+      ctx.fillStyle = rgba('#ffd36b', 0.7 * fa); ctx.beginPath(); ctx.arc(x, y, 1.5 + age * 8, 0, 6.283); ctx.fill();
+      return;
+    }
+    var tr = 0.03, tc = 0.025, gw = 6, cw = 2.5, gc = COL.player;
+    if (w === 10) { gc = COL.orb; gw = 7; cw = 3; }
+    else if (w === 13) { gc = COL.safe; gw = 5; cw = 2; tr = 0.06; tc = 0.05; }
+    else if (w === 14) { gc = '#ff8a7a'; gw = 3; cw = 1.6; tr = 0.05; tc = 0.04; }
+    else if (w === 15) { gc = '#ff6bd6'; gw = 10; cw = 4; tr = 0.16; tc = 0.14; }
+    else if (w === 1) { gc = COL.orb; gw = 5; cw = 2; }
+    else if (w === 5) { tr = 0.075; tc = 0.07; gw = 7; }
+    else if (w === 6) { gc = COL.orb; gw = 8; cw = 3.5; }
+    if (S.mode === 'team') gc = TCOL[b[3]] || gc;
+    else { var lkb = S.looks[b[7]]; if (lkb && lkb.sa) gc = lkb.sa; }
+    ctx.strokeStyle = rgba(gc, 0.35); ctx.lineWidth = gw; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - vx * tr, y - vy * tr); ctx.stroke();
+    ctx.strokeStyle = COL.fg; ctx.lineWidth = cw; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - vx * tc, y - vy * tc); ctx.stroke();
+  }
+  /* jogador: corpo, cano da arma (como no original), nome, nível, vida, pontos que carrega */
+  function drawPlayer(id, o, mine) {
+    var R = S.R, col = colorOf(id), wp = WEAP[o.wpn || 0] || WEAP[0], lv = (mine && LVOV) || lvInfo(o.pts || 0).L, i;
+    var lk = S.looks[id] || null, hpM = hpMaxOf(id);
+    if (lk && lk.body && S.mode !== 'team') col = lk.body;
+    ctx.save(); ctx.translate(o.x, o.y);
+    if (o.inv && Math.floor(clock * 20) % 2 === 0) ctx.globalAlpha = 0.45;
+    ctx.save(); ctx.rotate(o.a);
+    ctx.strokeStyle = COL[wp.bc]; ctx.lineWidth = wp.bw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(R * 0.6, 0); ctx.lineTo(R + wp.bl, 0); ctx.stroke();
+    ctx.restore();
+    drawBag(R, o.a, lk && lk.bag);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, 0, R, 0, 6.283); ctx.fill();
+    if (lk && lk.fio) { ctx.strokeStyle = '#f3d27a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, R - 1, 0, 6.283); ctx.stroke(); }
+    ctx.fillStyle = (lk && lk.body && S.mode === 'team') ? lk.body : COL.arena; ctx.beginPath(); ctx.arc(0, 0, R * 0.38, 0, 6.283); ctx.fill();
+    if (lk && lk.acc) drawAcc(R, o.a, lk.acc);
+    ctx.restore();
+    var nc = Math.min(o.carry || 0, 14);
+    ctx.fillStyle = COL.orb;
+    for (i = 0; i < nc; i++) { var a = clock * 2.2 + i * 6.283 / nc, rr = 23 + (i % 2) * 5; ctx.beginPath(); ctx.arc(o.x + Math.cos(a) * rr, o.y + Math.sin(a) * rr, 3, 0, 6.283); ctx.fill(); }
+    if (o.hp < hpM) {
+      ctx.fillStyle = rgba(COL.line, 0.9); ctx.fillRect(o.x - R, o.y - R - 9, R * 2, 3);
+      ctx.fillStyle = o.hp < hpM * 0.3 ? COL.danger : COL.safe; ctx.fillRect(o.x - R, o.y - R - 9, R * 2 * clamp(o.hp / hpM, 0, 1), 3);
+    }
+    ctx.textAlign = 'center';
+    ctx.fillStyle = rgba(COL.fg, 0.7); ctx.font = '600 10px ' + FM; ctx.fillText('nv ' + lv + (o.carry > 0 ? ' +' + o.carry : ''), o.x, o.y - R - 12);
+    ctx.fillStyle = mine ? COL.player : COL.fg; ctx.font = '600 12px ' + FD; var nmTxt = (lk && lk.ic ? lk.ic + ' ' : '') + nameOf(id);
+    ctx.fillText(nmTxt, o.x, o.y - R - 24);
+    if (lk && lk.v) {
+      ctx.save();
+      var bx = o.x + ctx.measureText(nmTxt).width / 2 + 9, by = o.y - R - 28;
+      ctx.beginPath(); ctx.arc(bx, by, 6.5, 0, 6.283); ctx.fillStyle = '#7a1230'; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = '#d9a441'; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = '700 9px sans-serif'; ctx.fillText('\u2713', bx, by + 3);
+      ctx.restore();
+    }
+    if (mine && S.me.rp > 0) {
+      ctx.fillStyle = rgba(COL.line, 0.9); ctx.fillRect(o.x - 15, o.y + R + 8, 30, 3);
+      ctx.fillStyle = COL.orb; ctx.fillRect(o.x - 15, o.y + R + 8, 30 * clamp(S.me.rp, 0, 1), 3);
+    }
+  }
+  function rrect(x, y, w, h, rad) {
+    ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath();
+  }
+  /* mochila da conta (mesmo visual do jogo principal, atrás do corpo) */
+  function drawBag(r, ang, b) {
+    b = b || { shape: 'round', col: '#3d4f73', col2: '#5b6f99' };
+    ctx.save(); ctx.rotate(ang + Math.PI);
+    var x = r * 0.42, w = r * 1.05, h = r * 1.5, y = -h / 2;
+    ctx.fillStyle = b.col; ctx.strokeStyle = b.col2; ctx.lineWidth = 1.6;
+    rrect(x, y, w, h, b.shape === 'round' ? r * 0.5 : r * 0.22); ctx.fill(); ctx.stroke();
+    if (b.shape === 'camo') {
+      ctx.fillStyle = b.col2; ctx.beginPath(); ctx.arc(x + w * 0.35, y + h * 0.3, r * 0.2, 0, 6.283); ctx.arc(x + w * 0.7, y + h * 0.65, r * 0.25, 0, 6.283); ctx.fill();
+    } else if (b.shape === 'tac') {
+      ctx.strokeStyle = b.col2; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x + w * 0.35, y + 1); ctx.lineTo(x + w * 0.35, y + h - 1); ctx.moveTo(x + w * 0.7, y + 1); ctx.lineTo(x + w * 0.7, y + h - 1); ctx.stroke();
+    } else if (b.shape === 'fut') {
+      ctx.strokeStyle = rgba(b.col2, 0.9); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x + 2, 0); ctx.lineTo(x + w - 2, 0); ctx.stroke();
+      ctx.fillStyle = b.col2; ctx.beginPath(); ctx.arc(x + w - 2.5, y + 3, 1.6, 0, 6.283); ctx.arc(x + w - 2.5, y + h - 3, 1.6, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = rgba(b.col2, 0.35); ctx.lineWidth = 3.2; rrect(x - 1, y - 1, w + 2, h + 2, r * 0.25); ctx.stroke();
+    } else if (b.shape === 'gold') {
+      ctx.fillStyle = b.col2; ctx.beginPath(); ctx.arc(x + w * 0.5, 0, r * 0.22, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = rgba(b.col2, 0.4); ctx.lineWidth = 3; rrect(x - 1, y - 1, w + 2, h + 2, r * 0.25); ctx.stroke();
+    } else {
+      ctx.fillStyle = b.col2; rrect(x + w * 0.45, y + h * 0.3, w * 0.45, h * 0.4, 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+  /* acessório equipado na conta (só visual) */
+  function drawAcc(r, ang, a) {
+    if (!a || a === 'nenhum') return;
+    ctx.save();
+    if (a === 'halo') {
+      ctx.strokeStyle = 'rgba(255,216,107,0.85)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, r + 5, 0, 6.283); ctx.stroke();
+    } else if (a === 'coroa') {
+      ctx.fillStyle = '#ffd86b';
+      for (var i = 0; i < 5; i++) {
+        var q = -2.5 + i * 0.5, px = Math.cos(q) * r, py = Math.sin(q) * r;
+        ctx.beginPath(); ctx.moveTo(px - 2.2, py); ctx.lineTo(Math.cos(q) * (r + 6), Math.sin(q) * (r + 6)); ctx.lineTo(px + 2.2, py); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = '#ff4d7d'; ctx.beginPath(); ctx.arc(0, -r * 0.95, 2, 0, 6.283); ctx.fill();
+    } else {
+      ctx.rotate(ang);
+      if (a === 'bone') {
+        ctx.strokeStyle = '#d63a4a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, r * 0.82, -1.25, 1.25); ctx.stroke();
+        ctx.fillStyle = '#a82a38'; ctx.fillRect(r * 0.6, -r * 0.7, r * 0.55, r * 1.4);
+      } else if (a === 'faixa') {
+        ctx.strokeStyle = '#d63a4a'; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(-r * 0.7, -r * 0.85); ctx.lineTo(r * 0.7, r * 0.85); ctx.stroke();
+        ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-r * 0.55, -r * 0.7); ctx.lineTo(r * 0.85, r * 0.7); ctx.stroke();
+      } else if (a === 'visor') {
+        ctx.fillStyle = 'rgba(0,229,255,0.85)'; rrect(r * 0.35, -r * 0.55, r * 0.35, r * 1.1, 2); ctx.fill();
+      } else if (a === 'capacete') {
+        ctx.strokeStyle = '#8a949f'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(0, 0, r * 0.86, 0.9, 5.4); ctx.stroke();
+        ctx.strokeStyle = '#c9a14a'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(0, 0, r * 0.86, 0.9, 5.4); ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  function panelText(t, x, y, size, col, align, font) { ctx.font = (font === 'm' ? '600 ' : '600 ') + size + 'px ' + (font === 'm' ? FM : FD); ctx.fillStyle = col || '#e8ecff'; ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(t, x, y); }
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, cssW, cssH);
+    sc = Math.min(cssW, cssH) / 560 * (camPct / 100);
+    var vw = cssW / sc, vh = cssH / sc, me = S.me, i, k;
+    camX = S.W <= vw ? (S.W - vw) / 2 : Math.min(Math.max(me.x - vw / 2, 0), S.W - vw);
+    camY = S.H <= vh ? (S.H - vh) / 2 : Math.min(Math.max(me.y - vh / 2, 0), S.H - vh);
+    ctx.save(); ctx.scale(sc, sc);
+    var sx0 = 0, sy0 = 0; if (shake > 0) { sx0 = (Math.random() - 0.5) * shake * 10; sy0 = (Math.random() - 0.5) * shake * 10; }
+    ctx.translate(-camX + sx0, -camY + sy0);
+    /* chão e grade */
+    ctx.fillStyle = COL.arena; ctx.fillRect(0, 0, S.W, S.H);
+    var STEP = 160, gx, gy;
+    ctx.strokeStyle = rgba(COL.line, 0.5); ctx.lineWidth = 1; ctx.beginPath();
+    for (gx = Math.max(0, Math.floor(camX / STEP) * STEP); gx <= Math.min(S.W, camX + vw + STEP); gx += STEP) { ctx.moveTo(gx, Math.max(0, camY - 2)); ctx.lineTo(gx, Math.min(S.H, camY + vh + 2)); }
+    for (gy = Math.max(0, Math.floor(camY / STEP) * STEP); gy <= Math.min(S.H, camY + vh + STEP); gy += STEP) { ctx.moveTo(Math.max(0, camX - 2), gy); ctx.lineTo(Math.min(S.W, camX + vw + 2), gy); }
+    ctx.stroke();
+    ctx.strokeStyle = rgba(COL.danger, 0.55); ctx.lineWidth = 4; ctx.strokeRect(0, 0, S.W, S.H);
+    var mb = myBase();
+    if (mb) {
+      ctx.strokeStyle = COL.line; ctx.lineWidth = 1; ctx.globalAlpha = 0.6;
+      for (k = 0; k < 6; k++) { ctx.beginPath(); ctx.arc(mb.x, mb.y, 64 * 1.7 + k * 64 * 1.1, 0, 6.283); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+    }
+    /* eventos do mapa: zona de bônus, zona de perigo, caixas */
+    if (S.zone && vis(S.zone[0], S.zone[1], S.zone[2])) {
+      ctx.beginPath(); ctx.arc(S.zone[0], S.zone[1], S.zone[2], 0, 6.283); ctx.fillStyle = rgba(COL.orb, 0.12); ctx.fill();
+      ctx.setLineDash([8, 6]); ctx.strokeStyle = rgba(COL.orb, 0.8); ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
+    }
+    if (S.hz && vis(S.hz[0], S.hz[1], S.hz[2])) {
+      ctx.beginPath(); ctx.arc(S.hz[0], S.hz[1], S.hz[2], 0, 6.283); ctx.fillStyle = rgba(COL.danger, 0.18); ctx.fill(); ctx.strokeStyle = rgba(COL.danger, 0.8); ctx.lineWidth = 2; ctx.stroke();
+    }
+    S.crates.forEach(function (c) {
+      if (!vis(c[0], c[1], 20)) return;
+      ctx.fillStyle = rgba(COL.orb, 0.9); ctx.fillRect(c[0] - 10, c[1] - 10, 20, 20);
+      ctx.strokeStyle = COL.bg; ctx.lineWidth = 2; ctx.strokeRect(c[0] - 10, c[1] - 10, 20, 20);
+      ctx.fillStyle = COL.bg; ctx.font = '700 12px ' + FD; ctx.textAlign = 'center'; ctx.fillText('?', c[0], c[1] + 4);
+    });
+    S.walls.forEach(function (w) { ctx.fillStyle = '#34457d'; ctx.fillRect(w.x, w.y, w.w, w.h); ctx.strokeStyle = '#5d74c4'; ctx.lineWidth = 2; ctx.strokeRect(w.x, w.y, w.w, w.h); });
+    /* bases */
+    for (k = 0; k < S.bases.length; k++) if (vis(S.bases[k].x, S.bases[k].y, S.bases[k].R + 30)) drawBase(S.bases[k]);
+    /* pontos no mapa */
+    S.orbs.forEach(function (o) {
+      if (!vis(o[1], o[2], 20)) return;
+      var bob = Math.sin(clock * 4 + o[0]) * 1.5, blink = o[3] < 4 && Math.floor(clock * 8) % 2 === 0;
+      ctx.globalAlpha = blink ? 0.35 : 1;
+      ctx.fillStyle = rgba(COL.orb, 0.2); ctx.beginPath(); ctx.arc(o[1], o[2] + bob, 11, 0, 6.283); ctx.fill();
+      ctx.fillStyle = COL.orb; ctx.beginPath(); ctx.arc(o[1], o[2] + bob, 6, 0, 6.283); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    var all = interpolated();
+    if (all) Object.keys(all).forEach(function (kk) { var id = +kk; if (id !== S.id && all[kk].alive && vis(all[kk].x, all[kk].y, 60)) drawPlayer(id, all[kk], false); });
+    if (me.alive && me.init) drawPlayer(S.id, { x: me.x, y: me.y, a: me.a, hp: me.hp, inv: me.inv, wpn: curW(), carry: me.carry, pts: me.pts }, true);
+    /* tiros */
+    if (all) {
+      var latest = S.snaps[S.snaps.length - 1], el = Math.min(0.1, (performance.now() - latest.rt) / 1000);
+      ctx.lineCap = 'round';
+      latest.b.forEach(function (b) { if (vis(b[0], b[1], 80)) drawBullet(b, el); });
+    }
+    drawFx();
+    /* partículas e textos flutuantes */
+    parts.forEach(function (p) {
+      if (!vis(p.x, p.y, 80)) return;
+      var al = clamp(p.life / p.max, 0, 1);
+      if (p.ring) { ctx.globalAlpha = al * 0.7; ctx.strokeStyle = p.col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.stroke(); }
+      else { ctx.globalAlpha = al; ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 6.283); ctx.fill(); }
+    });
+    ctx.globalAlpha = 1;
+    ctx.font = '700 14px ' + FD; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    floats.forEach(function (f) { ctx.globalAlpha = clamp(f.life * 2, 0, 1); ctx.fillStyle = f.col; ctx.fillText(f.text, f.x, f.y); });
+    ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic';
+    ctx.restore();
+    if (flash > 0) { ctx.fillStyle = rgba(COL.danger, flash * 0.28); ctx.fillRect(0, 0, cssW, cssH); }
+    drawHud();
+  }
+
+  function fmtTime(ms) { var s = Math.ceil(ms / 1000), m = Math.floor(s / 60); s = s % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+  function drawBaseArrow() {
+    var mb = myBase(); if (!mb || !S.me.init) return;
+    var p = toScreen(mb.x, mb.y), rr = mb.R * sc;
+    if (p.x > -rr && p.x < cssW + rr && p.y > -rr && p.y < cssH + rr) return;
+    var vx = p.x - cssW / 2, vy = p.y - cssH / 2;
+    var s = Math.min((cssW / 2 - 28) / Math.abs(vx || 1e-6), (cssH / 2 - 28) / Math.abs(vy || 1e-6));
+    var ax = cssW / 2 + vx * s, ay = cssH / 2 + vy * s, ang = Math.atan2(vy, vx);
+    ctx.save(); ctx.translate(ax, ay); ctx.rotate(ang); ctx.fillStyle = COL.safe;
+    ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-7, 8); ctx.lineTo(-7, -8); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.fillStyle = COL.safe; ctx.font = '600 11px ' + FM; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(Math.round(Math.hypot(S.me.x - mb.x, S.me.y - mb.y) / 10) + ' m', ax - Math.cos(ang) * 30, ay - Math.sin(ang) * 18); ctx.textBaseline = 'alphabetic';
+  }
+  function drawHud() {
+    var cx = cssW / 2, me = S.me, now = performance.now(), li = lvInfo(me.pts);
+    if (LVOV) li = { L: LVOV, xp: 0, b: li.b };
+    panelText(fmtTime(S.tl), cx, 26, 22, '#fff', 'center', 'm');
+    if (S.mode === 'team') {
+      panelText('Azul ' + S.sc[0], cx - 54, 48, 15, TCOL[0], 'right'); panelText('x', cx, 48, 15, COL.muted, 'center'); panelText(S.sc[1] + ' Vermelho', cx + 54, 48, 15, TCOL[1], 'left');
+    } else {
+      panelText('Seus abates: ' + me.k + ' (meta 15)', cx, 48, 14, COL.muted, 'center');
+    }
+    if (toastT > 0) {
+      ctx.font = '600 14px ' + FD; var tw = ctx.measureText(toastMsg).width + 24;
+      ctx.globalAlpha = Math.min(1, toastT * 2); ctx.fillStyle = rgba(COL.panel, 0.92); ctx.fillRect(cx - tw / 2, 60, tw, 28);
+      ctx.strokeStyle = COL.line; ctx.lineWidth = 1; ctx.strokeRect(cx - tw / 2 + 0.5, 60.5, tw - 1, 27);
+      panelText(toastMsg, cx, 79, 14, COL.orb, 'center'); ctx.globalAlpha = 1;
+    }
+    /* lista de abates, logo abaixo da barra de armas */
+    var wb = $('wbar'), y = (wb && !wb.hidden) ? wb.getBoundingClientRect().bottom - offY + 18 : 24;
+    S.feed = S.feed.filter(function (f) { return now - f.t < 6000; });
+    S.feed.forEach(function (f) { panelText((f.k < 0 ? '☠ ' : nameOf(f.k) + '  ➜  ') + nameOf(f.v), 12, y, 13, f.k === S.id ? COL.safe : COL.fg); y += 18; });
+    panelText(S.ping + ' ms', cssW - 12, cssH - 12, 12, COL.muted, 'right', 'm');
+    /* pontos, carga, nível e vida (canto de baixo) */
+    var bx = 12, bw = 220, by = cssH - 30;
+    panelText('PONTOS ' + me.pts, bx, by - 30, 13, COL.orb, 'left', 'm');
+    panelText('CARGA ' + me.carry + '/' + CAP, bx + 112, by - 30, 13, COL.fg, 'left', 'm');
+    ctx.fillStyle = rgba(COL.line, 0.9); ctx.fillRect(bx, by - 22, bw, 5);
+    ctx.fillStyle = COL.orb; ctx.fillRect(bx, by - 22, bw * (li.L >= MAXL ? 1 : li.xp / need(li.L)), 5);
+    panelText(li.L >= MAXL ? 'nv ' + li.L + ' máx' : 'nv ' + li.L + '  ' + li.xp + '/' + need(li.L), bx, by - 8, 11, COL.muted, 'left', 'm');
+    ctx.fillStyle = '#000a'; ctx.fillRect(bx, by, bw, 18);
+    var hpMe = hpMaxOf(S.id);
+    ctx.fillStyle = me.hp < hpMe * 0.3 ? COL.danger : COL.safe; ctx.fillRect(bx, by, bw * clamp(me.hp / hpMe, 0, 1), 18);
+    ctx.strokeStyle = '#ffffffaa'; ctx.lineWidth = 1; ctx.strokeRect(bx, by, bw, 18);
+    ctx.shadowColor = '#000'; ctx.shadowBlur = 4; panelText(Math.max(0, Math.ceil(me.hp)) + '/' + hpMe, bx + bw / 2, by + 14, 13, '#fff', 'center', 'm'); ctx.shadowBlur = 0;
+    /* arma atual e munição */
+    var cw = WEAP[curW()];
+    panelText(cw.name + (cw.mag ? '   ' + (me.rp > 0 ? 'recarregando…' : me.ammo + '/' + cw.mag) : ''), cx, cssH - 12, 13, COL.orb, 'center');
+    if (now - hurtAt < 220) { ctx.strokeStyle = 'rgba(255,90,90,' + (1 - (now - hurtAt) / 220) + ')'; ctx.lineWidth = 12; ctx.strokeRect(0, 0, cssW, cssH); }
+    drawBaseArrow();
+    drawMini();
+    if (!me.alive && me.init) panelText('Você foi eliminado — renasce em ' + Math.ceil(me.resp / 1000) + 's', cx, cssH / 2, 20, '#ffd27a', 'center');
+    if (S.touch) {
+      ['L', 'R'].forEach(function (k) {
+        var s = sticks[k]; if (s.id === null) return;
+        ctx.strokeStyle = '#ffffff55'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(s.ox, s.oy, STICK_R, 0, Math.PI * 2); ctx.stroke();
+        var dx = s.x - s.ox, dy = s.y - s.oy, d = Math.hypot(dx, dy) || 1, kk = Math.min(d, STICK_R);
+        ctx.fillStyle = k === 'R' ? '#ff5a5a99' : '#3aa0ff99'; ctx.beginPath(); ctx.arc(s.ox + dx / d * kk, s.oy + dy / d * kk, 22, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+    if (legacy()) panelText('Servidor antigo: sem armas, pontos e mapa novos. Publique o novo worker.js.', cx, cssH - 52, 12, COL.orb, 'center');
+    if (S.showBoard) drawBoard();
+  }
+  function drawBoard() {
+    var latest = S.snaps[S.snaps.length - 1]; if (!latest) return;
+    var rows = latest.p.slice().sort(function (a, b) { return b[6] - a[6] || a[7] - b[7] || b[12] - a[12]; });
+    var w = Math.min(380, cssW - 24), x = (cssW - w) / 2, y = 100, h = 34 + rows.length * 22;
+    ctx.fillStyle = '#0a111dee'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = COL.line; ctx.lineWidth = 1; ctx.strokeRect(x, y, w, h);
+    panelText('Jogador', x + 10, y + 20, 13, COL.muted); panelText('Abates', x + w - 130, y + 20, 13, COL.muted, 'right'); panelText('Mortes', x + w - 70, y + 20, 13, COL.muted, 'right'); panelText('Pontos', x + w - 10, y + 20, 13, COL.muted, 'right');
+    rows.forEach(function (r, i) {
+      var yy = y + 42 + i * 22, col = S.mode === 'team' ? TCOL[teamOf(r[0])] : (r[0] === S.id ? COL.player : COL.fg);
+      panelText(nameOf(r[0]) + '  nv ' + lvInfo(r[12]).L, x + 10, yy, 14, col);
+      panelText(String(r[6]), x + w - 130, yy, 14, '#fff', 'right', 'm'); panelText(String(r[7]), x + w - 70, yy, 14, '#fff', 'right', 'm'); panelText(String(r[12]), x + w - 10, yy, 14, COL.orb, 'right', 'm');
+    });
+  }
+
+  var lastT = performance.now();
+  function frame(t) {
+    requestAnimationFrame(frame);
+    gpPoll(t);
+    if (rawT) { rawN++; if (t - rawT >= 1000) { rafHz = Math.round(rawN * 1000 / (t - rawT)); rawN = 0; rawT = t; } } else rawT = t;
+    if (fpsCap) {
+      if (!lastRun) lastRun = t;
+      fpsCred += (t - lastRun) * fpsCap / 1000; lastRun = t;
+      if (fpsCred < 0.98) return;
+      fpsCred = Math.min(fpsCred - 1, 1);
+    }
+    var dt = Math.min(0.1, (t - lastT) / 1000); lastT = t;
+    if (S.screen !== 'game') return;
+    clock += dt; updateFx(dt);
+    readInput();
+    var me = S.me;
+    if (me.alive && me.init) {
+      me.x += inp.mx * mySpeed() * dt; me.y += inp.my * mySpeed() * dt; pushOut(me, S.R); me.a = inp.a;
+      if (Math.hypot(inp.mx, inp.my) < 0.05 && S.srv) { var k = Math.min(1, dt * 8); me.x += (S.srv.x - me.x) * k; me.y += (S.srv.y - me.y) * k; }
+      /* na própria base não dá para atirar (o servidor também confere) */
+      var mb = myBase();
+      if (mb && inp.f && toastT <= 0 && Math.hypot(me.x - mb.x, me.y - mb.y) < mb.R) toast('Você não pode atirar dentro da base. Saia dela para atirar.');
+    }
+    draw();
+    renderBar();
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- botões ---------- */
+  $('btnQuick').addEventListener('click', function () { S.quick = 1; connect('RAPIDA1'); });
+  $('btnCreate').addEventListener('click', function () { S.quick = 0; var c = randomCode(); $('inRoom').value = c; connect(c); });
+  $('btnJoin').addEventListener('click', function () {
+    var c = String($('inRoom').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (c.length < 3) { menuMsg('Digite o código da sala (3 a 12 letras ou números).'); return; }
+    S.quick = 0; connect(c);
+  });
+  /* ---------- achar partida: lista de salas abertas (o servidor mantém o diretório) ---------- */
+  var findTimer = null;
+  function findStop() { if (findTimer) { clearInterval(findTimer); findTimer = null; } }
+  function findRender(list) {
+    var box = $('fdList');
+    if (!list.length) { box.innerHTML = '<p class="sub">Nenhuma partida aberta agora. Volte e crie uma sala, ou use Partida rápida.</p>'; return; }
+    box.innerHTML = list.map(function (r) {
+      var full = r.n >= r.max, st = r.phase === 'game' ? 'Em partida' : 'Na sala';
+      return '<div class="pl"><span style="flex:1"><b>' + esc(r.code) + '</b> · ' + (r.mode === 'team' ? 'Times' : 'Todos contra todos') + '<br><span class="tag">' + st + ' · ' + r.n + '/' + r.max + (r.host ? ' · ' + esc(r.host) : '') + '</span></span>' +
+        '<button type="button" class="stab" data-room="' + esc(r.code) + '"' + (full ? ' disabled' : '') + '>' + (full ? 'Cheia' : 'Entrar') + '</button></div>';
+    }).join('');
+  }
+  function findLoad() {
+    var server = getServer();
+    if (!server) { $('fdMsg').textContent = 'Abra "Servidor" no menu e cole o endereço (wss://...) do seu servidor.'; return; }
+    var url = server.replace(/^ws/i, 'http') + '/rooms';
+    fetch(url).then(function (r) { return r.json(); }).then(function (list) {
+      if (S.screen !== 'find') return;
+      $('fdMsg').textContent = ''; findRender(Array.isArray(list) ? list : []);
+    }).catch(function () { if (S.screen === 'find') $('fdMsg').textContent = 'Não consegui buscar as partidas. Confira o servidor (e publique a versão nova dele).'; });
+  }
+  $('btnFind').addEventListener('click', function () {
+    show('find'); $('fdList').innerHTML = '<p class="sub">Buscando…</p>'; $('fdMsg').textContent = ''; findLoad();
+    findStop(); findTimer = setInterval(findLoad, 4000);
+  });
+  $('btnFdRefresh').addEventListener('click', findLoad);
+  $('btnFdBack').addEventListener('click', function () { show('menu'); });
+  $('fdList').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-room]') : null;
+    if (!b || b.disabled) return;
+    ensureAudio(); goFull(); S.quick = 0; $('inRoom').value = b.getAttribute('data-room'); connect(b.getAttribute('data-room'));
+  });
+  $('btnLeave').addEventListener('click', leave);
+  $('btnQuit').addEventListener('click', leave);
+  $('btnBoard').addEventListener('click', function () { S.showBoard = !S.showBoard; });
+  $('mFfa').addEventListener('click', function () { send({ t: 'mode', mode: 'ffa' }); });
+  $('mTeam').addEventListener('click', function () { send({ t: 'mode', mode: 'team' }); });
+  $('btnStart').addEventListener('click', function () { send({ t: 'start' }); });
+  $('btnBack').addEventListener('click', function () {
+    $('endBox').hidden = true; S.ended = null;
+    if (S.screen === 'game') show('lobby');
+  });
+
+  /* ==================== funções trazidas do jogo principal ==================== */
+  var coarse = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+  if (coarse) { document.body.classList.add('coarse'); S.touch = true; }
+  var offX = 0, offY = 0, touchFire = false, hurtAt = -1e9, fx = [];
+
+  /* ---------- som ---------- */
+  var actx = null, muted = lsGet('tnbo-mudo') === '1', lastSfx = {};
+  function ensureAudio() {
+    if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; } }
+    if (actx && actx.state === 'suspended') actx.resume().catch(function () {});
+  }
+  function tone(freq, dur, type, vol, slideTo, delay) {
+    if (!actx || muted) return;
+    try {
+      var t0 = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+      g.gain.setValueAtTime(vol || 0.04, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + dur + 0.03);
+    } catch (e) {}
+  }
+  function sfx(name, gap, fn) { var n = performance.now(); if (lastSfx[name] && n - lastSfx[name] < gap) return; lastSfx[name] = n; fn(); }
+  function renderSound() { $('btnSound').textContent = muted ? 'Som: desligado' : 'Som: ligado'; $('btnSound').setAttribute('aria-pressed', muted ? 'false' : 'true'); }
+
+  /* ---------- efeitos ---------- */
+  function onKill(m) {
+    if (m.k === S.id) { tone(660, 0.1, 'triangle', 0.07, 990); tone(990, 0.12, 'triangle', 0.05, 0, 0.09); }
+    if (m.v === S.id) { tone(220, 0.5, 'sawtooth', 0.07, 50); gpRumble(400, 1); }
+    var last = S.snaps[S.snaps.length - 1]; if (!last) return;
+    last.p.forEach(function (r) {
+      if (r[0] !== m.v) return;
+      for (var i = 0; i < 22; i++) { var a = Math.random() * 6.283, v = 60 + Math.random() * 220; fx.push({ x: r[1], y: r[2], vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: performance.now(), col: colorOf(m.v) }); }
+    });
+  }
+  function drawFx() {
+    var now = performance.now();
+    fx = fx.filter(function (p) { return now - p.t < 500; });
+    fx.forEach(function (p) { var e = (now - p.t) / 1000; ctx.globalAlpha = 1 - e * 2; ctx.fillStyle = p.col; ctx.fillRect(p.x + p.vx * e - 2.5, p.y + p.vy * e - 2.5, 5, 5); });
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- minimapa (bases do mapa, jogadores e a sua posição) ---------- */
+  function drawMini() {
+    var last = S.snaps[S.snaps.length - 1]; if (!last) return;
+    var mw = cssW < 480 ? 104 : 140, mh = Math.round(mw * S.H / S.W), x = cssW - mw - 10, y = cssW < 700 ? 74 : 56;
+    var kx = mw / S.W, ky = mh / S.H;
+    ctx.fillStyle = rgba(COL.panel, 0.82); ctx.fillRect(x, y, mw, mh);
+    ctx.strokeStyle = COL.line; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, mw - 1, mh - 1);
+    ctx.fillStyle = '#34457d'; S.walls.forEach(function (w) { ctx.fillRect(x + w.x * kx, y + w.y * ky, w.w * kx, w.h * ky); });
+    S.bases.forEach(function (b) {
+      if (!b.R) return;
+      var mine = b.owner === S.id;
+      ctx.strokeStyle = rgba(baseColor(b), mine ? 0.9 : 0.8); ctx.lineWidth = mine ? 1.5 : 1;
+      ctx.beginPath(); ctx.arc(x + b.x * kx, y + b.y * ky, Math.max(mine ? 3 : 2, b.R * kx), 0, 6.283); ctx.stroke();
+    });
+    last.p.forEach(function (r) { if (r[0] === S.id || !r[5]) return; ctx.fillStyle = colorOf(r[0]); ctx.fillRect(x + r[1] * kx - 1.5, y + r[2] * ky - 1.5, 3, 3); });
+    ctx.strokeStyle = rgba(COL.fg, 0.4);
+    ctx.strokeRect(x + Math.max(0, camX) * kx + 0.5, y + Math.max(0, camY) * ky + 0.5, Math.min(S.W, cssW / sc) * kx, Math.min(S.H, cssH / sc) * ky);
+    if (S.me.alive) { ctx.fillStyle = COL.player; ctx.beginPath(); ctx.arc(x + S.me.x * kx, y + S.me.y * ky, 2.6, 0, 6.283); ctx.fill(); }
+  }
+
+  /* ---------- limite de FPS ---------- */
+  var FPS_LIST = coarse ? [0, 30, 60, 90, 120] : [0, 30, 60, 90, 120, 144, 165, 180, 200, 240];
+  var fpsCap = +lsGet('tnbo-fps') || 0; if (FPS_LIST.indexOf(fpsCap) < 0) fpsCap = 0;
+  var lastRun = 0, fpsCred = 0, rawN = 0, rawT = 0, rafHz = 0;
+  function fpsLab(v) { return v ? v + ' FPS' : 'Automático'; }
+  function renderFps() { $('fpsSel').innerHTML = FPS_LIST.map(function (v) { return '<option value="' + v + '"' + (v === fpsCap ? ' selected' : '') + '>' + fpsLab(v) + '</option>'; }).join(''); }
+  function setFps(v) { cfgToManual(); fpsCap = v; fpsCred = 0; lastRun = 0; lsSet('tnbo-fps', String(v)); renderFps(); }
+
+  /* ---------- formato da tela ---------- */
+  var fmtMode = lsGet('tnbo-formato') === 'h' ? 'h' : 'v';
+  function renderFmt() {
+    $('fmtGrid').innerHTML = [['h', 'Horizontal (PC)'], ['v', 'Vertical (Original)']].map(function (o) { return '<button type="button" class="stab" data-fmt="' + o[0] + '" aria-pressed="' + (o[0] === fmtMode) + '">' + o[1] + '</button>'; }).join('');
+  }
+  function setFmt(v) { cfgToManual(); fmtMode = v; lsSet('tnbo-formato', v); renderFmt(); resize(); }
+
+  /* ---------- controle (gamepad) ---------- */
+  var GP_DZ = 0.2;
+  var GP_DEF = { fire: 7, reload: 2, prev: 4, next: 5, next2: 3, pause: 9, board: 8, ok: 0, back: 1 };
+  var GP_ACT = [['fire', 'Atirar'], ['reload', 'Recarregar'], ['prev', 'Arma anterior'], ['next', 'Próxima arma'], ['next2', 'Próxima arma (2º)'], ['pause', 'Opções'], ['board', 'Placar'], ['ok', 'Confirmar'], ['back', 'Voltar']];
+  var GP_STY = [['x', 'Xbox'], ['p', 'PlayStation'], ['n', 'Nintendo']];
+  var GP_NAMES = { x: ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'L3', 'R3'], p: ['✕', '○', '□', '△', 'L1', 'R1', 'L2', 'R2', 'Create', 'Options', 'L3', 'R3'], n: ['B', 'A', 'Y', 'X', 'L', 'R', 'ZL', 'ZR', '−', '+', 'L3', 'R3'] };
+  var GP_SPD = [[0.55, 'Lenta'], [0.7, 'Média'], [1, 'Rápida']];
+  var GP_AIMS = [['o', 'Desligado'], ['l', 'Leve'], ['f', 'Forte']];
+  var GP_AIM = { l: { cone: 0.22, range: 460, k: 0.5 }, f: { cone: 0.6, range: 620, k: 1 } };
+  var gpMap = {}, gpStyle = 'x', gpSpd = 0.7, gpAim = 'l', gpLearn = '', gpLearnT = 0, gpPref = false;
+  var gp = { mv: { x: 0, y: 0, m: 0 }, av: { x: 0, y: 0, m: 0 }, aa: 0, fire: false, prev: [], foc: null, dirT: 0 };
+  (function () {
+    var k, m, v;
+    for (k in GP_DEF) gpMap[k] = GP_DEF[k];
+    try { m = JSON.parse(lsGet('tnbo-gpmap') || 'null'); if (m) for (k in GP_DEF) if (m[k] >= 0 && m[k] < 12) gpMap[k] = m[k]; } catch (e) {}
+    v = lsGet('tnbo-gpstyle'); if (GP_NAMES[v]) gpStyle = v;
+    v = parseFloat(lsGet('tnbo-gpspd')); if (v >= 0.3 && v <= 1) gpSpd = v;
+    v = lsGet('tnbo-gpaim'); if (v === 'o' || v === 'l' || v === 'f') gpAim = v;
+  })();
+  function gpSave() { lsSet('tnbo-gpmap', JSON.stringify(gpMap)); lsSet('tnbo-gpstyle', gpStyle); lsSet('tnbo-gpspd', String(gpSpd)); lsSet('tnbo-gpaim', gpAim); }
+  function gpPad() {
+    var l = null, best = null, i, q;
+    try { l = navigator.getGamepads ? navigator.getGamepads() : null; } catch (e) {}
+    if (!l) return null;
+    for (i = 0; i < l.length; i++) { q = l[i]; if (q && q.connected && q.buttons && q.buttons.length) { if (q.mapping === 'standard') return q; if (!best) best = q; } }
+    return best;
+  }
+  function gpRumble(ms, str) { try { var q = gpPad(); if (gpPref && q && q.vibrationActuator) q.vibrationActuator.playEffect('dual-rumble', { duration: ms, strongMagnitude: str, weakMagnitude: str }); } catch (e) {} }
+  function gpAxis(x, y) { var m = Math.hypot(x, y); if (m < GP_DZ) return { x: 0, y: 0, m: 0 }; var k = Math.min(1, (m - GP_DZ) / (1 - GP_DZ)); return { x: x / m * k, y: y / m * k, m: k }; }
+  /* menu aberto por cima de tudo, para navegar com o controle */
+  function gpMenu() { var ids = ['ovOpt', 'endBox', 'scLobby', 'scMenu']; for (var i = 0; i < ids.length; i++) if (!$(ids[i]).hidden) return $(ids[i]); return null; }
+  function gpMove(box, dir) {
+    var list = Array.prototype.filter.call(box.querySelectorAll('button:not([disabled]),select,input,summary'), function (e) { return e.getClientRects().length > 0; });
+    if (!list.length) return;
+    var i = list.indexOf(gp.foc);
+    i = i < 0 ? 0 : (i + dir + list.length) % list.length;
+    gpClear(); gp.foc = list[i]; gp.foc.classList.add('gp-f'); gp.foc.scrollIntoView({ block: 'nearest' });
+  }
+  function gpClear() { if (gp.foc) { gp.foc.classList.remove('gp-f'); gp.foc = null; } }
+  document.addEventListener('pointerdown', gpClear, true);
+  function gpPoll(ts) {
+    var q = gpPad(), i, now = [];
+    if (!q) { gp.mv = { x: 0, y: 0, m: 0 }; gp.av = { x: 0, y: 0, m: 0 }; gp.fire = false; gp.prev = []; gpPref = false; return; }
+    for (i = 0; i < 17; i++) { var b = q.buttons[i]; now[i] = !!b && (b.pressed || b.value > 0.5); }
+    function hit(n) { return now[n] && !gp.prev[n]; }
+    var ax = q.axes || [], box = gpMenu();
+    gp.mv = { x: 0, y: 0, m: 0 }; gp.av = { x: 0, y: 0, m: 0 }; gp.fire = false;
+    if (gpLearn) {
+      if (Date.now() > gpLearnT) { gpLearn = ''; cfgRender(); }
+      else for (i = 0; i < 12; i++) if (hit(i)) {
+        var old = gpMap[gpLearn], k;
+        cfgToManual();
+        for (k in gpMap) if (k !== gpLearn && gpMap[k] === i) gpMap[k] = old;
+        gpMap[gpLearn] = i; gpLearn = ''; gpSave(); cfgRender(); break;
+      }
+    } else if (S.screen === 'game' && !box) {
+      gpClear();
+      var mv = gpAxis(ax[0] || 0, ax[1] || 0);
+      if (!mv.m) { var dx = (now[15] ? 1 : 0) - (now[14] ? 1 : 0), dy = (now[13] ? 1 : 0) - (now[12] ? 1 : 0), dl = Math.hypot(dx, dy); if (dl) mv = { x: dx / dl, y: dy / dl, m: 1 }; }
+      gp.mv = mv; gp.av = gpAxis(ax[2] || 0, ax[3] || 0);
+      if (gp.av.m) gp.aa = Math.atan2(gp.av.y, gp.av.x);
+      gp.fire = !!now[gpMap.fire] || (gpMap.fire === 7 && !!now[6]);
+      if (gp.mv.m || gp.av.m || gp.fire) { gpPref = true; S.touch = false; ensureAudio(); }
+      if (hit(gpMap.pause)) openOpt();
+      if (hit(gpMap.board)) S.showBoard = !S.showBoard;
+      if (hit(gpMap.reload)) reloadW();
+      if (hit(gpMap.prev)) cycleW(-1);
+      if (hit(gpMap.next) || hit(gpMap.next2)) cycleW(1);
+    } else if (box) {
+      var v = (now[13] || now[15] || ax[1] > 0.6) ? 1 : (now[12] || now[14] || ax[1] < -0.6) ? -1 : 0;
+      if (!v) gp.dirT = 0; else if (ts >= gp.dirT) { gp.dirT = ts + (gp.dirT ? 150 : 380); gpMove(box, v); }
+      if (hit(gpMap.ok) && gp.foc) {
+        var f = gp.foc;
+        if (f.tagName === 'SELECT') { f.selectedIndex = (f.selectedIndex + 1) % f.options.length; f.dispatchEvent(new Event('change')); }
+        else if (f.tagName === 'INPUT') f.focus(); else f.click();
+      } else if ((hit(gpMap.back) || hit(gpMap.pause)) && !$('ovOpt').hidden) closeOpt();
+    }
+    gp.prev = now;
+  }
+  window.addEventListener('gamepadconnected', function () { cfgRender(); });
+  window.addEventListener('gamepaddisconnected', function () { setTimeout(cfgRender, 60); });
+
+  /* ---------- modo de configuração: manual ou automática ---------- */
+  var cfgMode = lsGet('tnbo-cfgmodo') === 'a' ? 'a' : 'm', cfgBusy = false;
+  function cfgApply() {
+    var hz = rafHz || 60, best = 0;
+    FPS_LIST.forEach(function (v) { if (v >= 60 && v <= hz + 5) best = v; });
+    var small = Math.min(window.innerWidth, window.innerHeight) < 430, k;
+    cfgBusy = true;
+    setFmt(coarse ? 'v' : 'h'); setFps(best);
+    camPct = coarse && small ? 90 : 100; lsSet(LS.cam, String(camPct)); ['camSel', 'camSel2', 'camSel3'].forEach(function (id) { renderCam($(id)); });
+    for (k in GP_DEF) gpMap[k] = GP_DEF[k];
+    gpSpd = 0.7; gpAim = 'l';
+    var q = gpPad(), id = q ? String(q.id).toLowerCase() : '';
+    if (q) gpStyle = /054c|playstation|dualshock|dualsense|wireless controller/.test(id) ? 'p' : /057e|nintendo|switch|joy-con/.test(id) ? 'n' : 'x';
+    gpSave(); cfgBusy = false;
+  }
+  function cfgSet(m) { cfgMode = m; lsSet('tnbo-cfgmodo', m); if (m === 'a') cfgApply(); cfgRender(); }
+  function cfgToManual() { if (!cfgBusy && cfgMode === 'a') { cfgMode = 'm'; lsSet('tnbo-cfgmodo', 'm'); cfgRender(); } }
+  function opts(attr, list, cur, off) {
+    return '<div class="grid" style="grid-template-columns:repeat(3,1fr)">' + list.map(function (o) { return '<button type="button" class="stab" ' + attr + '="' + o[0] + '" aria-pressed="' + (!off && o[0] === cur) + '"' + (off ? ' disabled style="opacity:.45"' : '') + '>' + o[1] + '</button>'; }).join('') + '</div>';
+  }
+  function cfgRender() {
+    $('cfgModes').innerHTML = [['m', 'Manual'], ['a', 'Automática']].map(function (o) { return '<button type="button" class="stab" data-cfgm="' + o[0] + '" aria-pressed="' + (o[0] === cfgMode) + '">' + o[1] + '</button>'; }).join('');
+    $('cfgNote').textContent = cfgMode === 'a' ? 'O jogo escolheu tela, câmera, FPS e controle para este aparelho. Se você mudar algo, volta para Manual.' : 'Você escolhe tudo abaixo.';
+    $('gpCfg').innerHTML = opts('data-gpsty', GP_STY, gpStyle) +
+      '<p class="pick">Velocidade do movimento (controle)</p>' + opts('data-gpspd', GP_SPD, gpSpd) +
+      '<p class="pick">Mira assistida (só com controle)</p>' + opts('data-gpaim', GP_AIMS, gpAim, !gpPad()) +
+      (gpPad() ? '' : '<p class="note">Conecte um controle e aperte um botão para liberar.</p>') +
+      '<p class="pick">Botões</p><div class="grid" style="grid-template-columns:1fr 1fr">' + GP_ACT.map(function (o) { return '<button type="button" class="stab" data-gpact="' + o[0] + '">' + o[1] + ': <b>' + (gpLearn === o[0] ? '…' : GP_NAMES[gpStyle][gpMap[o[0]]]) + '</b></button>'; }).join('') + '</div>' +
+      '<button type="button" class="stab" data-gpreset="1" style="width:100%;margin-top:6px">Restaurar padrão do controle</button>';
+  }
+
+  /* ---------- menu de configurações / opções ---------- */
+  function openOpt() {
+    var g = S.screen === 'game';
+    $('optTitle').textContent = g ? 'Opções' : 'Configurações';
+    $('optWarn').hidden = !g; $('optQuit').hidden = !g;
+    $('optClose').textContent = g ? 'Continuar' : 'Voltar';
+    $('optMain').hidden = false; $('optConfirm').hidden = true;
+    keys = {}; mouse.down = false; touchFire = false; sticks.L.id = sticks.R.id = null;
+    renderCam($('camSel3')); renderFps(); renderFmt(); renderSound(); cfgRender();
+    $('ovOpt').hidden = false;
+  }
+  function closeOpt() { $('ovOpt').hidden = true; gpLearn = ''; gpClear(); }
+  $('btnSet').addEventListener('click', openOpt);
+  $('btnSet2').addEventListener('click', openOpt);
+  $('btnOpt').addEventListener('click', openOpt);
+  $('optClose').addEventListener('click', closeOpt);
+  $('optQuit').addEventListener('click', function () { toShop = false; $('confTxt').textContent = 'Tem certeza que quer sair desta partida?'; $('optMain').hidden = true; $('optConfirm').hidden = false; });
+  $('quitNo').addEventListener('click', function () { toShop = false; $('confTxt').textContent = 'Tem certeza que quer sair desta partida?'; $('optMain').hidden = false; $('optConfirm').hidden = true; });
+  var toShop = false;
+  function shopUrl() { var v = String($('inShopUrl').value || '').trim(); return v || 'index.html'; }
+  function goShopTo(u) { lsSet('tnbo-shop', $('inShopUrl').value || ''); S.leaving = true; if (S.ws) { try { S.ws.close(); } catch (e) {} } location.href = u; }
+  function goShop() { lsSet('tnbo-shop', $('inShopUrl').value || ''); S.leaving = true; if (S.ws) { try { S.ws.close(); } catch (e) {} } location.href = shopUrl(); }
+  $('optShop').addEventListener('click', function () {
+    if (S.screen !== 'game') { goShop(); return; }
+    toShop = true; $('confTxt').textContent = 'Sair da partida e ir para a Loja? Você sai desta sala.';
+    $('optMain').hidden = true; $('optConfirm').hidden = false;
+  });
+  $('btnShop').addEventListener('click', goShop);
+  $('quitYes').addEventListener('click', function () { if (toShop) { toShop = false; goShop(); return; } closeOpt(); leave(); });
+  $('btnSound').addEventListener('click', function () { muted = !muted; lsSet('tnbo-mudo', muted ? '1' : '0'); ensureAudio(); renderSound(); });
+  $('fmtGrid').addEventListener('click', function (e) { var b = e.target.closest('button[data-fmt]'); if (b) setFmt(b.getAttribute('data-fmt')); });
+  $('fpsSel').addEventListener('change', function () { setFps(+this.value); });
+  $('cfgModes').addEventListener('click', function (e) { var b = e.target.closest('button[data-cfgm]'); if (b) cfgSet(b.getAttribute('data-cfgm')); });
+  $('gpCfg').addEventListener('click', function (e) {
+    var b = e.target.closest('button'), k; if (!b) return;
+    if (b.hasAttribute('data-gpact')) { gpLearn = b.getAttribute('data-gpact'); gpLearnT = Date.now() + 8000; if (!gpPad()) gpLearn = ''; cfgRender(); return; }
+    cfgToManual();
+    if (b.hasAttribute('data-gpsty')) gpStyle = b.getAttribute('data-gpsty');
+    else if (b.hasAttribute('data-gpspd')) gpSpd = parseFloat(b.getAttribute('data-gpspd'));
+    else if (b.hasAttribute('data-gpaim')) gpAim = b.getAttribute('data-gpaim');
+    else if (b.hasAttribute('data-gpreset')) for (k in GP_DEF) gpMap[k] = GP_DEF[k];
+    gpSave(); cfgRender();
+  });
+
+  /* ---------- celular: botão FOGO, anti-zoom e tela cheia ---------- */
+  (function () {
+    var bf = $('btnFire');
+    bf.addEventListener('pointerdown', function (e) { e.preventDefault(); ensureAudio(); touchFire = true; bf.classList.add('on'); try { bf.setPointerCapture(e.pointerId); } catch (x) {} });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { bf.addEventListener(ev, function () { touchFire = false; bf.classList.remove('on'); }); });
+    bf.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    var br = $('btnRl'), bw = $('btnWpn');
+    br.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); ensureAudio(); reloadW(); });
+    bw.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); ensureAudio(); cycleW(1); });
+    [br, bw].forEach(function (b) { b.addEventListener('contextmenu', function (e) { e.preventDefault(); }); });
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }); });
+    var lastTap = 0;
+    document.addEventListener('touchend', function (e) { var n = Date.now(); if (S.screen === 'game' && $('ovOpt').hidden && n - lastTap < 350 && e.target === cv) e.preventDefault(); lastTap = n; }, { passive: false });
+  })();
+  function goFull() {
+    if (!coarse) return;
+    try {
+      var el = document.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen;
+      var lock = function () { try { screen.orientation.lock('landscape').catch(function () {}); } catch (e) {} };
+      if (rq && !document.fullscreenElement) { var pr = rq.call(el); if (pr && pr.then) pr.then(lock, function () {}); }
+    } catch (e) {}
+  }
+  ['btnQuick', 'btnCreate', 'btnJoin', 'btnStart'].forEach(function (id) { $(id).addEventListener('click', function () { ensureAudio(); goFull(); }); });
+
+  /* ---------- início ---------- */
+  $('inName').value = lsGet(LS.name) || ''; applyAccountToMenu();
+  window.addEventListener('focus', function () { if (S.screen === 'menu') applyAccountToMenu(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && S.screen === 'menu') applyAccountToMenu(); });
+  $('inShopUrl').value = lsGet('tnbo-shop') || '';
+  $('inServer').value = lsGet(LS.server) || (/COLE_AQUI/.test(DEFAULT_SERVER) ? '' : DEFAULT_SERVER);
+  bindCam($('camSel')); bindCam($('camSel2')); bindCam($('camSel3'));
+  renderFps(); renderFmt(); renderSound(); buildBar();
+  if (cfgMode === 'a') cfgApply();
+  cfgRender();
+  show('menu');
+  if (!getServer()) menuMsg('Primeiro cole o endereço do servidor em "Servidor".');
+})();
+</script>
+</body>
+</html>
